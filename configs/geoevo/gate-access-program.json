@@ -1,0 +1,50 @@
+{
+  "id": "gate-access-program-20261125",
+  "parent_budget": "outputs/decision-window-program/budget.json",
+  "parent_checkpoint": "outputs/decision-window-review/quality.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {
+    "physical_launches": 3757,
+    "experiment_actor_entries": 440,
+    "input": 24000000,
+    "output": 4000000
+  },
+  "limits": {"physical_launches": 316, "experiment_actor_entries": 38, "input": 1900000, "output": 380000},
+  "physical_allocation": {
+    "f_baseline": 4,
+    "g_entry": 8,
+    "g_solvability": 8,
+    "g_cross": 16,
+    "g_independent": 8,
+    "g_diagnostic_recovery": 4,
+    "learning_shared": 24,
+    "learning_development": 144,
+    "learning_selection": 36,
+    "learning_confirmation": 36,
+    "learning_mechanism": 24,
+    "m2_regression": 1,
+    "learning_or_m2_facility_recovery": 3
+  },
+  "model_allocation": {
+    "j_probes": {"experiment_actor_entries": 2, "input": 100000, "output": 20000},
+    "learning": {"experiment_actor_entries": 36, "input": 1800000, "output": 360000}
+  },
+  "concurrency": {"simulation_default": 8, "simulation_max": 18, "actor_default": 4, "actor_max": 6},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "gate_partitions": {
+    "g0_archived_diagnostic_geometry": [39207, 39208],
+    "g_entry": [39301, 39302],
+    "g_solvability": [39303, 39304],
+    "g_cross": [39305, 39306],
+    "g_independent": [39307, 39308]
+  },
+  "f_seen_layouts": [39101, 39102, 39121, 39124],
+  "sealed": ["formal_v6", "formal_m3_reproduction", "m4", "real_robot", "new_paid_or_restricted_backend"]
+}

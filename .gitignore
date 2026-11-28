@@ -13,3 +13,7 @@ artifacts/
 outputs/
 validation-output/
 .behavior-appdata/
+/.aws/
+.env
+/按需配置终端代理.md
+/项目文档/归档/v1/按需配置终端代理.md

@@ -1,0 +1,93 @@
+{
+  "id": "diagonal-slider-e0",
+  "task": "diagonal_slider_open_and_clear:0",
+  "goal": "open_clear",
+  "asset": "M1 red slider and overhead camera on Robosuite Panda + TableArena; unchanged visible slider and two native slide-joint axes",
+  "robosuite_revision": "a498b087d4bc5a3981e3d27030d09bc537a537f3",
+  "physics": {
+    "negative": {"normalized_axis": [0.70710678, -0.70710678, 0.0]},
+    "positive": {"normalized_axis": [0.70710678, 0.70710678, 0.0]},
+    "common": {"damping": 0.8, "frictionloss": 1.0, "travel_limits_m": [0.0, 0.14]}
+  },
+  "initialization": {
+    "description": "Fresh independent native instance/reset per complete request, fixed Panda joint initialization, slider qpos=0; the centered visible slider body is at world [0.02, 0.0, 0.88] m. The common geometry translation is the same under each hidden constraint.",
+    "development_offsets_m": {"11": [0.0, 0.0], "12": [0.0, 0.0]},
+    "confirmation_offsets_m": {"21": [0.004, -0.004], "22": [-0.004, 0.004]},
+    "conditional_r1_offsets_m": {
+      "31": [0.003, 0.005], "32": [-0.003, -0.005],
+      "41": [0.005, 0.002], "42": [-0.005, -0.002],
+      "51": [0.002, -0.005], "52": [-0.002, 0.005],
+      "61": [0.005, -0.001], "62": [-0.005, 0.001]
+    }
+  },
+  "methods": {
+    "empty": "Record entry and exit without a simulator action.",
+    "nudge": "From open physical entry, move the closed hand behind the public-localized marker, apply a bounded centered +x push, and observe the signed marker y displacement in the base frame. Retain end-of-pulse residuals with their public steps; bounded contact motions use at most 44 steps apiece.",
+    "follow_negative": "Rebind to the current public-localized slider center after Q, push along the -45 degree direction using staged targets, then lift from the measured hand position.",
+    "follow_positive": "Rebind to the current public-localized slider center after Q, push along the +45 degree direction using staged targets, then lift from the measured hand position.",
+    "feedback": "Strong shared comparator. Rebind to the visible slider and initial center, apply incremental centered advances as needed, estimate the current direction from public RGB-D displacement, re-estimate and adjust subsequent push targets from the measured slider and hand, then lift. It may integrate contact probing into its stroke even when Q is empty."
+  },
+  "public": {
+    "inputs": ["goal language", "calibrated 128x128 overhead RGB-D", "robot arm and joint state", "action results"],
+    "readout": "Camera depth and the 5th/95th percentile midpoint of red top-face base-frame y determine marker center and signed Q displacement in meters. Use only top-face points at base frame height 0.035 to 0.055 m, at least eight valid pixels. Per-run adjacent pixel distance on the top plane is camera depth/fy.",
+    "renderer": "CPU OSMesa with software OpenGL",
+    "threads": 2
+  },
+  "scoring": {
+    "complete": "Native slide travel >=0.075 m, observed physical gripper-slider contact in the episode, measured hand world z>=1.015 m, and no final gripper-slider contact.",
+    "successor_complete": "Measured hand world z>=1.015 m and no final gripper-slider contact.",
+    "failure": "Every occupied slot stays in its denominator. Attribute missing entry, sensor loss, motion/tool error, hard step or wall limit, and incomplete physical endpoint. A local bounded contact target residual that leaves public observations and the episode usable is recorded and may continue."
+  },
+  "model_calls": 0,
+  "policy_parameters": {
+    "diagonal-slider-e0-v1": {
+      "directional_travel_target_m": 0.093,
+      "feedback_stop_readout_m": 0.085,
+      "feedback_travel_target_m": 0.098,
+      "feedback_attempts": 7
+    },
+    "diagonal-slider-e0-v2": {
+      "directional_travel_target_m": 0.115,
+      "feedback_stop_readout_m": 0.095,
+      "feedback_travel_target_m": 0.113,
+      "feedback_attempts": 8
+    }
+  },
+  "development": {
+    "1": {
+      "version": "diagonal-slider-e0-v1",
+      "purpose": "Screen initial reachability and actual complementary branches after nudge; screen the strong feedback comparator from empty from the same centered geometry. This wave can be used for correction and has no confirmation status.",
+      "max_steps": 420,
+      "timeout_s": 120,
+      "workers": 6,
+      "denominator": 6,
+      "slots": [
+        [11, "negative", "nudge", "follow_negative"],
+        [11, "positive", "nudge", "follow_positive"],
+        [11, "negative", "nudge", "follow_positive"],
+        [11, "positive", "nudge", "follow_negative"],
+        [11, "negative", "empty", "feedback"],
+        [11, "positive", "empty", "feedback"]
+      ]
+    },
+    "2": {
+      "version": "diagonal-slider-e0-v2",
+      "purpose": "Test longer directional stroke after the matched V1 strokes physically settled short of the fixed 0.075 m requirement. Retain both mismatches in the V2 denominator and strengthen the already successful common controller to leave real margin beyond the roughly 7.7 mm image-plane pixel pitch. Add a same-Q feedback check in each condition. No confirmation offsets are used.",
+      "max_steps": 420,
+      "timeout_s": 120,
+      "workers": 6,
+      "denominator": 8,
+      "slots": [
+        [12, "negative", "nudge", "follow_negative"],
+        [12, "positive", "nudge", "follow_positive"],
+        [12, "negative", "nudge", "follow_positive"],
+        [12, "positive", "nudge", "follow_negative"],
+        [12, "negative", "empty", "feedback"],
+        [12, "positive", "empty", "feedback"],
+        [12, "negative", "nudge", "feedback"],
+        [12, "positive", "nudge", "feedback"]
+      ]
+    }
+  },
+  "output_root": "outputs/batch2"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "slider-resistance-e0-v4",
+  "task": "slider_open_and_clear:0",
+  "asset": "M1 red slider on Robosuite Panda and TableArena",
+  "robosuite_revision": "a498b087d4bc5a3981e3d27030d09bc537a537f3",
+  "initialization": "fresh environment and reset per request; fixed initial geometry, Panda joints and slider qpos=0",
+  "physics": {
+    "mild": {"joint_damping": 0.8, "joint_frictionloss": 1.0},
+    "high": {"joint_damping": 6.0, "joint_frictionloss": 5.0}
+  },
+  "goals": ["open_clear", "open_retreat"],
+  "q": ["empty", "nudge", "push_back"],
+  "u": ["feedback", "waypoints"],
+  "method_versions": {
+    "empty": "No extra action or advance of simulator time after the common prefix.",
+    "nudge": "Bounded push to base-frame x=0.565 m; observe actual visible slider response.",
+    "push_back": "Contact pulse toward x=0.585 m with a 70-step cap. A measured tracking residual at the cap is part of the Q response. Lift, park at x=0.51 m and lower behind slider; observe, then continue the same episode.",
+    "feedback": "Bind the visible slider front in public calibrated RGB-D, adjust each stroke target from front-edge progress and the measured end effector, and execute the public successor.",
+    "waypoints": "Follow the fixed calibrated x=0.585/0.655 m stroke with the same public successor; already passed stroke waypoints are skipped."
+  },
+  "model_calls": 0,
+  "renderer": "CPU OSMesa with software OpenGL; 128x128 agentview RGB-D",
+  "public_channels": ["goal language", "RGB-D and camera calibration", "end-effector pose", "joint positions", "action receipts"],
+  "constraints": {
+    "success": "slider travel at least 0.075 m, hand world z at least 1.015 m and no gripper-slider contact; retreat additionally requires hand world x at most -0.04 m",
+    "bounds": "M1 native slide limits 0 to 0.14 m; Q/U-specific bounded joint targets and step budgets; no intermediary reset; record API or environment stopping",
+    "missing": "All registered slots remain in their original denominator. Any slot without verified success contributes zero. Public-sensor loss, timeouts, motion/entry/continuation failures and infrastructure errors are attributed in receipts. No automatic substitutions or repeated successful slots."
+  },
+  "preflight": {
+    "partition": "calibration",
+    "slots": [
+      ["mild", "open_clear", "empty", "feedback"],
+      ["high", "open_retreat", "empty", "feedback"],
+      ["high", "open_retreat", "nudge", "feedback"],
+      ["high", "open_retreat", "push_back", "waypoints"]
+    ],
+    "seed": 9,
+    "waves": 3,
+    "max_steps": 420,
+    "timeout_s": 110,
+    "workers": 4,
+    "purpose": "Verify endpoint geometry, public feedback use and reachability before the main panel.",
+    "amendment": "Wave 1 used frictionloss 18 in high and both high probes stopped on joint convergence. Wave 2 reduced frictionloss to 5, added high empty+feedback verification and restricted public red-depth readout by rail height to remove arm reflections. Its high baseline opened by 0.096 m but could not park at the original deeply folded hand pose. Wave 3 verified the reachable x=0.51 m public park target behind the slider, with contact-only waypoint tracking tolerance 0.045 rad and 58-step limit. In the main panel, push_back explicitly uses a 70-step contact pulse whose measured tracking residual at the local pulse cap remains a valid trial response; protection and tool errors still stop the trial. All calibration waves retain their original records and registrations."
+  },
+  "panel": {
+    "partition": "e0",
+    "repeats": 2,
+    "seed": 14,
+    "max_steps": 420,
+    "timeout_s": 110,
+    "workers": 6,
+    "denominator": 48,
+    "ordering": "Q, U, public goal, physics condition, repeat; complete cross",
+    "probability": "Fixed balanced assignments, all crossed; no random routing. Weights 1/3 and 1/2 describe the balanced design; logging propensities are null.",
+    "scope": "fixed geometry and initial state, two physical resistances, two public successor goals. Two repeats per cell estimate fixed-condition execution repeatability. No transfer partition."
+  },
+  "decision": {
+    "min_response_separation_m": 0.005,
+    "entry": "All 48 slots must reach the Q entry and both physical conditions and goals must have a 2/2 successful measured cell.",
+    "coverage": "If empty+feedback has 2/2 success in all four condition-goal groups, retain as no-extra-probe control and stop active-probe R1 for this slice.",
+    "complementarity": "For an active-probe R1 slice, both Us must have reproducible relative advantages in different physical conditions for the same public goal and same Q. An advantage is 2/2 versus 0/2 full success.",
+    "response": "The same nonempty Q must have all eight valid legal slider-front x responses for that goal, and the two condition intervals must be separated by at least 0.005 m. Actual continuations must be observed. Joint and end-effector changes provide diagnostics for tracking and visual occlusion.",
+    "otherwise": "If entry or reachability fails, stop inference at the affected evidence; if complementarity or response is absent, keep the result and do not launch active-probe R1 on that slice."
+  },
+  "output_root": "outputs/r0"
+}

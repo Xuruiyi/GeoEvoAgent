@@ -1,3 +1,7 @@
+# GeoEvoAgent 研发批次
+
+编排和执行项目研发批次时，遵循[连续执行批次约定](项目文档/00_项目总纲与研究边界.md#连续执行批次)。撰写执行终端提示词时，遵循[提示词撰写规范](项目文档/00_项目总纲与研究边界.md#执行终端提示词撰写规范)。一次委托覆盖完整工程目标，主代理在授权内连续推进到验收和结算。
+
 # Real YAM System 2
 
 These execution rules apply when operating the robot through an already configured

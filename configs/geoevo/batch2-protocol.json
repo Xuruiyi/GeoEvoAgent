@@ -1,0 +1,76 @@
+{
+  "id": "diagonal-constraint-confirmation-v1",
+  "scene_configuration": "configs/geoevo/batch2-scene.json",
+  "task": "diagonal_slider_open_and_clear:0",
+  "goal": "open_clear",
+  "robosuite_revision": "a498b087d4bc5a3981e3d27030d09bc537a537f3",
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "conditions": ["negative", "positive"],
+  "trials": ["empty", "nudge"],
+  "controls": ["feedback", "follow_negative", "follow_positive"],
+  "decision_trial": "nudge",
+  "common_feedback": "feedback",
+  "source_partition": "batch2-development",
+  "development_seeds": [11, 12],
+  "fit_development_wave": 2,
+  "slider_origin_world_xy_m": [0.02, 0.0],
+  "control_hz": 20,
+  "confirmation": {
+    "partition": "confirmation",
+    "seeds": [21, 22],
+    "geometry_offsets_m": [[0.004, -0.004], [-0.004, 0.004]],
+    "denominator": 24,
+    "workers": 6,
+    "max_steps": 420,
+    "timeout_s": 110,
+    "allocation": "One independent reset per seed × condition × Q × U; every combination assigned once. Each seed fixes a different public geometry translation, applied alike in both conditions. Balanced design, no randomized propensities.",
+    "entry": "Within each held-out instance, public goal, calibrated RGB-D arrays and robot/observation fields agree exactly across hidden conditions at reset and the shared pre-Q entry. Check prefix public receipts and source-frame names for hidden metadata. Neither seed nor condition is available to programs.",
+    "margin": "Before confirmation, take the larger of the worst development readout one-pixel metric resolution (camera-to-marker depth divided by vertical focal length) and twice the worst within-position/condition Q-response span. The resolution bounds quantization of the two-snapshot difference at one image pixel. Reject a frozen threshold unless its distance to each bounding development response reaches this margin. In confirmation, every nudge readout must reach its locked leaf at distance at least the margin, per observed condition and geometry. Keep the actual intervals and gap.",
+    "threshold": "For signed Q displacement, place the threshold midway between the largest development response in the lower interval and smallest in the upper interval. Choose the winning U for each side using only development full-request outcomes and require clean, successful selected specialist continuations on both development conditions. Freeze before any confirmation reset.",
+    "reciprocity": "For the same nudge and goal, each selected specialist wins 2/2 in its favored condition and loses 0/2 in the other, with all planned fixed continuations reached and terminal evidence present. The two winners must differ and be the frozen response-based selections.",
+    "feedback_gap": "Require at least 2/4 full-request misses for each common feedback path, both empty + feedback and nudge + feedback. The specialist complement is 4/4 across the same condition and geometry slots. A task failure with enough terminal evidence can establish a gap; a facility/timeout/budget failure cannot establish it.",
+    "failure_handling": "All 24 slots remain in the denominator. Missing, invalid and premature slots count as zero complete successes, retain their cause, and close any gate that relies on the missing evidence. Never replace a valid result. Preserve every run and the original schedule."
+  },
+  "r1": {
+    "e1": {
+      "partition": "r1_replay",
+      "seeds": [31, 32],
+      "geometry_offsets_m": [[0.003, 0.005], [-0.003, -0.005]],
+      "workers": 6,
+      "selection": "Use same-version wave 2 source receipts for V0 and the full at-most-one-threshold diagnostic. The two unmeasured empty-specialist cells per condition remain unknown. Physically replay the locked route and the best source-ranked fixed candidate, empty + feedback, and nudge + feedback. Identical source policies share one registered replay. Each distinct policy gets four matched condition/geometry requests. Hold the route threshold fixed throughout.",
+      "advance": "Require 4/4 full success with both routed leaves exercised and zero constraints, and at least two more successes than every fixed replay comparator. Preserve a null result and close E2 if the independent replay does not sustain this gap."
+    },
+    "e2": {
+      "learning_repetitions_per_arm": 1,
+      "model_calls_per_arm": 1,
+      "candidate_packages_per_arm": 1,
+      "maximum_added_development_requests_per_arm": 8,
+      "added_development_seeds": [41, 42],
+      "selection_seeds": [51, 52],
+      "selection_requests_per_arm": 4,
+      "max_actor_input_utf8_bytes": 32768,
+      "max_actor_response_utf8_bytes": 8192,
+      "max_actor_wall_s_per_call": 180,
+      "arms": {
+        "fixed_q": "Retain the parent nudge, readout and shallow router; propose U using the common public evidence, and test it as a continuation.",
+        "strong_aspire": "Equal actor budget and shared public sources. Free CaP code may omit, inline, retain, or revise the probe and continuation, use local helpers and reuse the parent source. Only shared public API, goal, budget and scoring apply.",
+        "joint": "Propose one Q and one U from the same public continuation outcomes in a single bounded package. Use physical crossed continuation evidence to consider a new at-most-one-node policy."
+      },
+      "common_data": "Use only the same frozen program sources, public contracts and anonymized development outcomes. Do not give actors confirmation, E1 replay, selection outcomes or identifiers that convey a geometry or condition. Each arm's new evidence stays inside its budget.",
+      "selection_rule": "Compare candidate and parent using equal development conditions, request budgets and information. Before independent selection, freeze one output per arm. Rank feasible candidates by smaller constraint rate, better full-request success, then fewer control steps. Resolve ties in favor of the verified inherited policy where the arm receives it. Preserve failures and both shared and new resources by arm."
+    },
+    "h3": {
+      "prerequisites": "Confirmed/replayed parent structure, and an actual distinct compatible candidate U that is suitable on both physical conditions with common donor support. No substitute old control.",
+      "donor_seeds": [61, 62],
+      "max_donor_requests": 8,
+      "matched_donor": "Use the same measured empty and old-Q paired donor evidence for both the retain and re-estimate arms, from independent real pre-Q resets. Existing equivalent donor runs may be reused for both arms.",
+      "comparison": "Use the same new U pool with the same cap. Retain the Q/readout/threshold on one arm, re-estimate within a depth-one cap in the other. Physically replay both on matched independent slots, preserving actual Q actions, U and complete successor evidence. Omitted Q starts before the probe."
+    }
+  }
+}

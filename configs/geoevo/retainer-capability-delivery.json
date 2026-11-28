@@ -1,0 +1,29 @@
+{
+  "id": "retainer-capability-delivery",
+  "parent_checkpoint": "outputs/frozen-capability-delivery/budget.json",
+  "parent_budget": "outputs/frozen-capability-delivery/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {
+    "physical_launches": 3721,
+    "experiment_actor_entries": 440,
+    "input": 24000000,
+    "output": 4000000
+  },
+  "limits": {
+    "physical_launches": 4,
+    "experiment_actor_entries": 0,
+    "input": 0,
+    "output": 0
+  },
+  "physical_allocation": {"registered": 3, "recovery": 1},
+  "access_probes": 0,
+  "concurrency": {"simulation_default": 1, "simulation_max": 1},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

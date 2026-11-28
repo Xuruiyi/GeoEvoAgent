@@ -1,0 +1,17 @@
+{
+  "id": "gate-access-f-v6-initial-complete-v1",
+  "same_layouts_as": "outputs/decision-window-program/a",
+  "common_start_register": "outputs/m3-admission/registration/v6/comparison-init.json",
+  "formal_register": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "source_register": "outputs/m3-admission/comparison",
+  "handled_layouts": [39101, 39102, 39121, 39124],
+  "partition": "gate-access-f-seen-matched-supplement",
+  "condition": "button-high",
+  "goal": "open_press",
+  "physics": "slider-spring-button-v6",
+  "q": "nudge",
+  "u": "waypoints",
+  "request_limits": {"max_steps": 500, "timeout_s": 150},
+  "limits": {"physical_launches": 4, "facility_recoveries": 0, "experiment_actor_entries": 0},
+  "allocation": "f_baseline"
+}

@@ -1,0 +1,12 @@
+在 /home/xzh/GeoEvoAgent-Workspace/GeoEvoAgent 从已关闭的 gate-egress-program 接续，完成一次证据接续与项目读档。先读 AGENTS.md、项目文档 02 §6.3、03 §18、04 §26、06 §7 和 outputs/gate-egress-program/checkpoint.md。以本批 budget.json、physical-dispatch.json 和 receipt-index.json 为结算引用，沿原生 run ID 复算两份首波回执。以最新有效账本和真实在途状态为准。已知期末余额为 3,741 次仿真、440 次实验模型进入、2,400 万输入和 400 万输出实验 token。
+
+本轮授权为本地离线读档、复算和必要的档案勘误。仿真、实验模型进入、探针、实验 token、正式 M3/M4、真机和外部服务的新增额度均为零。正 75° 分流线和前序 G1、F 均已关闭。所有 38 个未启动槽随新批关账，保留各原分母。后续研究问题和资源由新的委托单独决定。
+
+从仓库根执行如下命令，复算结果存放在 /tmp。
+.venv-robosuite/bin/python -m geoevo.gate_egress_program review --report-file /tmp/gate-egress-review.json
+.venv-robosuite/bin/python -m geoevo.gate_egress_observations --report-file /tmp/gate-egress-support.json
+.venv-robosuite/bin/python -m geoevo.gate_egress_program status
+
+以冻结判据结算。首波两槽各 751 步，均完成红柄带载、撤后公共重绑定、黄柄清挡并经实体分叉。两槽都缺冻结的原生离撑事件。linked 另有工件越界。以原生积分事件和逐控制步的坡道接触采样写明两种分辨率，勿改写原分母、事件或终态。两槽公共导向读数呈异号，实际红柄均为同一正向设置。完整参考、强反馈对照和读数改向价值仍未知。
+
+报告保留已有结果。四个已看硬按钮布局上，初始 nudge → waypoints 与固定供体 nudge → B3-A-u 全程动作、时序及成功等效。相对旧 Q 和恒空的准备动作收益分别为逐布局 5 步和 11 步。保持载台固定反馈的 201 步平均节约为另一项独立结果。新增研究若涉及学习，需另有完整参考、独立机制依据和可执行的实际计费上界。将任何证据勘误链接在 04 §26 和当前检查点，源回执及旧预算保持原样。

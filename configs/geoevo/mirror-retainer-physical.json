@@ -1,0 +1,219 @@
+{
+  "id": "mirror-retainer-rocker-v1",
+  "policy_revision": "rocker-public-v1",
+  "worker_module": "geoevo.mirror_retainer_task",
+  "policy_module": "geoevo.mirror_retainer_policy",
+  "conditions": [
+    "left_stop",
+    "right_stop"
+  ],
+  "freeze_modules": [
+    "geoevo.mirror_retainer_task",
+    "geoevo.mirror_retainer_policy",
+    "geoevo.retainer_task",
+    "geoevo.retainer_policy",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.m3_supplement",
+    "geoevo.m3_report",
+    "geoevo.evaluation",
+    "geoevo.r0",
+    "geoevo.slider_program",
+    "geoevo.capabilities"
+  ],
+  "limits": {
+    "max_steps": 1500,
+    "timeout_s": 300,
+    "development_slots": 32,
+    "confirmation_slots": 0,
+    "workers": 18
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "criteria": {
+    "entry": "Same Panda from the normal reset and gripper closure. Loose 40 mm green cube seated at center Y over a visible rocker at Z=.847 m with real X-axis pivot. Deck half extents .072/.089/.006 m. Fixed bearing stops at Y ±.060 m hidden underneath deck; paired clearance .002/.017 m mirrored. Hinge spring 1.3 N m/rad, damping .075, frictionloss .003; identical visible geometry and material. Reset at roll zero, same seed-specific fixture and pad coordinates across all paths.",
+    "request": "Press a red ear through the release travel, withdraw, then pick the seated cube, place at center of the blue pad, release, and clear. Either ear is a valid first choice. The motion must open the physical seating via tilt, after which the carrier can return toward center.",
+    "host": "Qualifying rocker release requires an actual ear contact at absolute roll >=.145 rad. Require three consecutive subsequent 20 Hz ticks clear of all gripper/rocker contact, actual bilateral grasp and cube Z >=.900 m, then pad contact centered within .023 m per axis, no grasp or cube/hand contact and speed <=.020 m/s for four consecutive ticks. Final hand Z >=.995 m, clear of rocker and cube. Scoring uses measured native states independently of public program output.",
+    "constraints": "Before qualifying lift keep the cube within the physical deck. Pre-grasp loss is 3 consecutive 20 Hz ticks where the ungrasped cube is unsupported by the deck, its center in the actual rocker frame exceeds deck half extent on X or Y by >.005 m and is >.013 m below nominal seated center height. Lift before three clear ticks also violates the request. Step/wall limits are budget failures and do not count as real violations.",
+    "public": "Same one calibrated 128x128 RGB-D agentview, public joint/EE poses, time and only existing CaP joint and gripper actions on all paths. Stiffness, true roll, loads, stop geometry, seed, condition and host scores unavailable to programs. Save actual RGB-D and timestamps for reset, after entry closure, approach, contact, withdrawal, continued contact, re-route, pickup binding and terminal as reached.",
+    "trials": "Q0 no added motion. Q1 presses negative-Y (left), Q2 positive-Y (right). Per Q movement: two approach waypoints above the visible red ear at +71/+23 mm, then one joint command 10 mm below its visual top, max 34 control ticks of press, then same-side withdraw to +45 mm. 229 ticks maximum including approach and retreat. No reset between Q and U. Readout is opposite red ear top rise from the entry image while Q is loaded; collect before withdrawing, use after withdrawal if routed. Missing image/readout is unknown.",
+    "control": "U_L/U_R prefer their fixed initial sides. Both retain ordinary 10 mm first contact, use public opposite ear rise (>=3.5 mm, else wrist depth >=6.5 mm only if invisible) before advancing to 25 mm max target depth and release. Deep guard 10 mm visible or 12 mm wrist-only. On blocked or insufficient travel, withdraw and actually try the opposite side once. After adequate release rebind cube using common RGB-D and use validated turned-wrist pick, release and clearance.",
+    "match": "Matched viewport and robot state at reset and closure. Exact RGB/depth match when available; if an occluding or numerical boundary changes pixels, report comparison as unknown unless initial arm is within 1e-6 rad, holder angle within .005 rad, and actual part and holder positions within 1 mm and evidence localizes the image residual outside the public bindings. Compare matching side, phase, actual contacts, loaded roll, vertical and angular payload response, and actual next actions. Record sample, action/constraints and device times, distinguish missing signals.",
+    "stage_screen": "Run 8 slots on two source layouts. Require repeatedly clean assigned routes for both conditions. A target-relevant contrast must change successful full request or real constraints to open cross unless an important uncertainty warrants documented supplement. If one measured feedback path safely covers both conditions on both matched layouts before a harmful event, close as common coverage; report actual detours and costs separately. A pure cost difference does not justify cross. Localized code/interface or facility faults may be handled within the 8-slot contingency with a stated decision-relevant question and retained original denominator.",
+    "stage_cross": "First new layout exhaustive 12 Q0/Q1/Q2 by U_L/U_R by condition. Compare same U with and without added trial in actual continued episode, including contact and consequences. Repetition Q1 is fixed before the first launch; its second layout remains unused until first cross settles and Q1 is useful or nonduplicative evidence is needed. Second layout is 4 slots. Select Q1 for reference only if both layouts supply valid Q1 and same-route repeated outcome or regulatory consequence with reachable routing window. Candidate sign from development: larger rise chooses the tested side, smaller chooses opposite. Threshold midpoint of max low and min high development readings, using only clean matched prefixes; require each tier clears 3 mm. Q2 is comparative on first cross, and cannot replace Q1 in the independent panel without a separately registered repeated development basis.",
+    "stage_independent": "If a gap is still plausible or its boundary needs independent verification, lock Q1 threshold and resolution floor from development, source/runtime and two never-run layouts. Reference autonomously chooses from Q1 using public data, never a condition label. Strong uses full public interface incl. inline trial, controller and feedback/recovery, and shares every simple effective fix before freeze (including the inline route if that is an applicable shared fix). Independent reference requires 4/4 clean, repeated consequence and stance-specific pre-choice public response, threshold margin both sides >= max(3 mm, largest within-condition range on the four independent reference readings), and at least one matching clean reference with a verified attributable complete physical failure/real violation of the strengthened freeze. Code, budgets and facility separate. Keep all original results. New policy revisions require a fresh independent surface.",
+    "stage_supplement": "At most 8 actual starts combined for original-slot facility recovery and targeted supplemental evidence. Register the unresolved fact, how it could change disposition, matched cases and bounds first. Resolve unique identity/terminal/partial evidence before launch. Valid physical/program outcomes retain their original slot. When needed, hold Q actions fixed, mask only its selected scalar from the route and keep all other public history and normal feedback. Report whether actual first action selection changes; interpret preparation from Q0 vs short with same U. Alternatively execute a bounded withdrawal or reroute at the corresponding real contact state. Insufficient alignment remains unknown. Supplement never substitutes for an independent slot.",
+    "stop": "Close on evidenced safe coverage on required surface, lack of repeated compliant reference, no useful timely reproducible public readout, no remaining physical gap, or hard budget. A verified threshold and diagnostic gap merely provide a later startup package and separately authorized budget."
+  },
+  "stages": {
+    "development-screen": {
+      "partition": "mirror-retainer-source",
+      "cells": [
+        [
+          37001,
+          "left_stop"
+        ],
+        [
+          37001,
+          "right_stop"
+        ],
+        [
+          37002,
+          "left_stop"
+        ],
+        [
+          37002,
+          "right_stop"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "Q0-U_L",
+          "args": [
+            "Q0",
+            "U_L"
+          ]
+        },
+        {
+          "id": "Q0-U_R",
+          "args": [
+            "Q0",
+            "U_R"
+          ]
+        }
+      ]
+    },
+    "development-cross": {
+      "partition": "mirror-retainer-cross",
+      "cells": [
+        [
+          37003,
+          "left_stop"
+        ],
+        [
+          37003,
+          "right_stop"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "Q0-U_L",
+          "args": [
+            "Q0",
+            "U_L"
+          ]
+        },
+        {
+          "id": "Q0-U_R",
+          "args": [
+            "Q0",
+            "U_R"
+          ]
+        },
+        {
+          "id": "Q1-U_L",
+          "args": [
+            "Q1",
+            "U_L"
+          ]
+        },
+        {
+          "id": "Q1-U_R",
+          "args": [
+            "Q1",
+            "U_R"
+          ]
+        },
+        {
+          "id": "Q2-U_L",
+          "args": [
+            "Q2",
+            "U_L"
+          ]
+        },
+        {
+          "id": "Q2-U_R",
+          "args": [
+            "Q2",
+            "U_R"
+          ]
+        }
+      ]
+    },
+    "development-cross-repetition": {
+      "partition": "mirror-retainer-cross-repeat",
+      "cells": [
+        [
+          37004,
+          "left_stop"
+        ],
+        [
+          37004,
+          "right_stop"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "Q1-U_L",
+          "args": [
+            "Q1",
+            "U_L"
+          ]
+        },
+        {
+          "id": "Q1-U_R",
+          "args": [
+            "Q1",
+            "U_R"
+          ]
+        }
+      ]
+    }
+  },
+  "conditional_independent": {
+    "partition": "mirror-retainer-independent",
+    "cells": [
+      [
+        37005,
+        "left_stop"
+      ],
+      [
+        37005,
+        "right_stop"
+      ],
+      [
+        37006,
+        "left_stop"
+      ],
+      [
+        37006,
+        "right_stop"
+      ]
+    ],
+    "paths": [
+      {
+        "id": "reference",
+        "args": [
+          "Q1",
+          "reference"
+        ]
+      },
+      {
+        "id": "strong",
+        "args": [
+          "Q0",
+          "strong"
+        ]
+      }
+    ],
+    "denominator": 8,
+    "threshold": "freeze from development before first independent launch"
+  }
+}

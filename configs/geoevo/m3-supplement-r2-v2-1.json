@@ -1,0 +1,90 @@
+{
+  "id": "m3-admission-supplement-r2-lock-and-press-v2-1",
+  "round": 2,
+  "purpose": "Replacement executions for the same eight assignments after the shared CaP/NumPy counting failure.",
+  "parent": "configs/geoevo/m3-supplement-r2-v2.json",
+  "parent_evidence": "outputs/m3-supplement/r2/development-recovery/quality-review.json",
+  "worker_module": "geoevo.m3_lock_scene",
+  "policy_module": "geoevo.m3_lock_policy_v2_1",
+  "freeze_modules": [
+    "geoevo.m3_supplement",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy",
+    "geoevo.m3_lock_policy_v2",
+    "geoevo.stop_scene",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.r0",
+    "geoevo.slider_program",
+    "geoevo.m3_lock_policy_v2_1"
+  ],
+  "conditions": [
+    "negative",
+    "positive"
+  ],
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_steps": 900,
+    "timeout_s": 240,
+    "workers": 18,
+    "development_slots": 8,
+    "confirmation_slots": 12,
+    "experiment_actor_calls": 0
+  },
+  "criteria": {
+    "physical_successor": "Identical plant and scoring to the first same-round registration. The locked rail must remain unloaded and mechanically held through actual button actuation, release and clearance.",
+    "repair": "All original V2 cases latched mechanically; the shared cap-pixel ndarray sum raised an AttributeError in the CaP builtins environment before the press. Replace only the count with the length of the identically masked array. Replay the same eight assignments once, with identical observations, numeric tests, physical plant, constraints and budgets. The eight original launches and partial actions remain in the shared failure account.",
+    "development_gate": "Both conditions must have a clean reproducible complete reference on both new matched geometries. Verify the actual latch/button sequence from raw host traces. The strong control receives the same useful view and motion corrections. Use only new development evidence for changes prior to confirmation.",
+    "screening_gate": "On independent matched confirmation, require reference and adaptive paths complete and clean on every slot, and two strong failures in the same condition with paired clean adaptation. Keep inline probe and correction rights. Step differences count as deployment evidence.",
+    "stop": "This is a same-slot infrastructure recovery within the original second round. Close after the restored eight assignments if the reference remains infeasible, or freeze an independent confirmation panel if the registered development gate passes."
+  },
+  "failure_handling": "Keep both versions and every physical launch. No outcome-based retries. A proven shared infrastructure defect may be handled by explicitly registered recovery at the same assignment with both receipts preserved.",
+  "stages": {
+    "development-runtime-recovery": {
+      "partition": "m3-supplement-r2-development-v2",
+      "cells": [
+        [
+          1613,
+          "negative"
+        ],
+        [
+          1613,
+          "positive"
+        ],
+        [
+          1763,
+          "negative"
+        ],
+        [
+          1763,
+          "positive"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "reference-v2",
+          "args": [
+            "reference"
+          ],
+          "q": "empty"
+        },
+        {
+          "id": "feedback-v2",
+          "args": [
+            "feedback"
+          ],
+          "q": "empty"
+        }
+      ]
+    }
+  }
+}

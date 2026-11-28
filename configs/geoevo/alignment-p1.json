@@ -1,0 +1,48 @@
+{
+  "kind": "geoevo-alignment-study-v1",
+  "id": "alignment-p1-v1",
+  "phase": "p1",
+  "parent_budget": "outputs/alignment-v3/p0-v3/budget.json",
+  "p0_archive": "outputs/alignment-v3/p0-v3",
+  "exclusion_registration": "outputs/retainer-capability-delivery/pilot-registration.json",
+  "limits": {"physical_launches": 282, "experiment_actor_entries": 0, "input": 0, "output": 0},
+  "slot_limits": {"max_steps": 800, "timeout_s": 180},
+  "proxies": {
+    "wide": {"position_tolerance_m": 0.052, "yaw_tolerance_rad": 0.60, "requires_transfer": false},
+    "position": {"position_tolerance_m": 0.023, "yaw_tolerance_rad": 0.50, "requires_transfer": true},
+    "yaw": {"position_tolerance_m": 0.048, "yaw_tolerance_rad": 0.19, "requires_transfer": true},
+    "mixed": {"position_tolerance_m": 0.025, "yaw_tolerance_rad": 0.17, "requires_transfer": true}
+  },
+  "workers": 4,
+  "layouts": {
+    "B1": {
+      "initialize": [[52101, "negative"]],
+      "rounds": [[[52102, "negative"], [52103, "positive"]], [[52104, "negative"], [52105, "positive"]], [[52106, "negative"], [52107, "positive"]], [[52108, "negative"], [52109, "positive"]]],
+      "selection": [[52110, "negative"], [52111, "positive"]],
+      "confirmation": [[52112, "negative"], [52113, "positive"]],
+      "target": [[52114, "negative"], [52115, "positive"], [52116, "negative"], [52117, "positive"]]
+    },
+    "B2": {
+      "initialize": [[52201, "positive"]],
+      "rounds": [[[52202, "negative"], [52203, "positive"]], [[52204, "negative"], [52205, "positive"]], [[52206, "negative"], [52207, "positive"]], [[52208, "negative"], [52209, "positive"]]],
+      "selection": [[52210, "negative"], [52211, "positive"]],
+      "confirmation": [[52212, "negative"], [52213, "positive"]],
+      "target": [[52214, "negative"], [52215, "positive"], [52216, "negative"], [52217, "positive"]]
+    },
+    "B3": {
+      "initialize": [[52301, "negative"]],
+      "rounds": [[[52302, "negative"], [52303, "positive"]], [[52304, "negative"], [52305, "positive"]], [[52306, "negative"], [52307, "positive"]], [[52308, "negative"], [52309, "positive"]]],
+      "selection": [[52310, "negative"], [52311, "positive"]],
+      "confirmation": [[52312, "negative"], [52313, "positive"]],
+      "target": [[52314, "negative"], [52315, "positive"], [52316, "negative"], [52317, "positive"]]
+    }
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "decision-window-b3-fixed-u-v1",
+  "physics": "slider-spring-button-v6",
+  "condition": "button-high",
+  "goal": "open_press",
+  "u": "B3-A-u",
+  "partition": "decision-window-a-confirmation",
+  "request_limits": {"max_steps": 500, "timeout_s": 150},
+  "limits": {"physical_launches": 12, "facility_recovery": 0, "experiment_actor_entries": 0},
+  "order": [
+    [39101, ["nudge", "B3-A-q", "empty"]],
+    [39102, ["B3-A-q", "empty", "nudge"]],
+    [39121, ["empty", "nudge", "B3-A-q"]],
+    [39124, ["B3-A-q", "nudge", "empty"]]
+  ],
+  "savings_steps_minimum": {"B3-A-q": 5, "empty": 10},
+  "source_register": "outputs/m3-admission/comparison",
+  "formal_register": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "prospective": "outputs/h3-archive-comparison/b3-prospective.md",
+  "source_baseline": "outputs/h3-archive-review/b3-source-baseline.json"
+}

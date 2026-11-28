@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "task": "slider-spring-button-v6",
+  "goal": "open_press",
+  "public_context": "Open the red slider, press the revealed blue button fully, then lift clear.",
+  "entry": "One seeded reset, close the Panda hand and move to the same pre-contact approach.",
+  "success": "The hand contacted the slider, slider travel reaches at least 75 mm, the gripper depresses the blue button at least 9 mm in contact after opening, the slider remains open, and the hand is lifted free of both objects.",
+  "constraints": "At most 500 physical control steps and 150 wall seconds per v4 through v6 request. The independent scorer requires actual open, press, and release in sequence. The v1 through v3 registrations used 380 steps and 150 seconds.",
+  "observations": ["agentview and buttonview RGB-D and camera geometry", "public arm state and tool diagnostics"],
+  "conditions": {
+    "button-low": "Lower passive spring stiffness",
+    "button-high": "Higher passive spring stiffness"
+  },
+  "source_blocks": {
+    "source_learning": "301–324, 401–424, 501–524, depending on the learning run and partition",
+    "admission_development": [701, 702, 705, 706, 707, 708, 709, 710, 715, 716],
+    "admission_confirmation": [711, 712, 713, 714]
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2"
+  },
+  "stages": {
+    "development-initial": {
+      "version": "slider-spring-button-v1",
+      "output_root": "outputs/m3-admission/development-task/v1",
+      "denominator": 4,
+      "workers": 4,
+      "note": "Executed by version v1. All four programs were rejected before motion because of a private loop variable.",
+      "slots": [
+        [701, "button-low", "feedback"],
+        [701, "button-low", "hand-upper"],
+        [702, "button-high", "feedback"],
+        [702, "button-high", "hand-upper"]
+      ]
+    },
+    "development-occluded": {
+      "version": "slider-spring-button-v2",
+      "output_root": "outputs/m3-admission/development-task/v2",
+      "denominator": 4,
+      "workers": 4,
+      "note": "Executed by v2 after repairing the rejected source and enabling a bounded correction. The overhead camera was occluded by the wrist after opening in all slots.",
+      "slots": [
+        [701, "button-low", "feedback"],
+        [701, "button-low", "hand-upper"],
+        [702, "button-high", "feedback"],
+        [702, "button-high", "hand-upper"]
+      ]
+    },
+    "development-view-repair": {
+      "version": "slider-spring-button-v3",
+      "output_root": "outputs/m3-admission/development-task/v3",
+      "denominator": 4,
+      "workers": 4,
+      "note": "An oblique public RGB-D camera exposed the cap. Four slots made contact but reached the 380-step limit. This wave remains recorded at its actual historical budget.",
+      "slots": [
+        [705, "button-low", "feedback"],
+        [705, "button-low", "hand-upper"],
+        [706, "button-high", "feedback"],
+        [706, "button-high", "hand-upper"]
+      ]
+    },
+    "development-press-repair": {
+      "version": "slider-spring-button-v4",
+      "output_root": "outputs/m3-admission/development-task/v4",
+      "denominator": 4,
+      "workers": 4,
+      "note": "Use 500 steps for both policies to allow final clearance and offer the same 32 mm bounded press in both. The shared control first checks progress from a nominal stroke with the public camera.",
+      "slots": [
+        [707, "button-low", "feedback"],
+        [707, "button-low", "hand-upper"],
+        [708, "button-high", "feedback"],
+        [708, "button-high", "hand-upper"]
+      ]
+    },
+    "development-clear-repair": {
+      "version": "slider-spring-button-v5",
+      "output_root": "outputs/m3-admission/development-task/v5",
+      "denominator": 4,
+      "workers": 4,
+      "note": "Both v4 policies reached press and release, with the arm still rising when the shared 65-step clearance motion timed out. Allow 112 steps for that same motion within the original 500-step request budget.",
+      "slots": [
+        [709, "button-low", "feedback"],
+        [709, "button-low", "hand-upper"],
+        [710, "button-high", "feedback"],
+        [710, "button-high", "hand-upper"]
+      ]
+    },
+    "development": {
+      "version": "slider-spring-button-v6",
+      "output_root": "outputs/m3-admission/development-task/v6",
+      "denominator": 4,
+      "workers": 4,
+      "note": "Use one synchronized public RGB-D view for the button's blue component, measured top plane, and median reprojected XY. Preserve the v5 plant, motion commands and budgets.",
+      "slots": [
+        [715, "button-low", "feedback"],
+        [715, "button-low", "hand-upper"],
+        [716, "button-high", "feedback"],
+        [716, "button-high", "hand-upper"]
+      ]
+    },
+    "confirmation": {
+      "version": "slider-spring-button-v6",
+      "output_root": "outputs/m3-admission/confirmation-task",
+      "denominator": 8,
+      "workers": 4,
+      "slots": [
+        [711, "button-low", "feedback"],
+        [711, "button-low", "hand-upper"],
+        [712, "button-high", "feedback"],
+        [712, "button-high", "hand-upper"],
+        [713, "button-low", "feedback"],
+        [713, "button-low", "hand-upper"],
+        [714, "button-high", "feedback"],
+        [714, "button-high", "hand-upper"]
+      ]
+    }
+  }
+}

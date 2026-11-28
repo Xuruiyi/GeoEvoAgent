@@ -1,0 +1,87 @@
+{
+  "id": "open-learning-comparison-v1",
+  "task": "geoevo.open_task",
+  "task_sources": [
+    "geoevo.open_task",
+    "geoevo.open_task_policy",
+    "geoevo.open_task_report",
+    "geoevo.m3_lock_reach",
+    "geoevo.m3_lock_reach_report",
+    "geoevo.m3_lock_reach_policy",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy_v2_1",
+    "geoevo.m3_lock_policy_v2",
+    "geoevo.stop_scene",
+    "geoevo.stop_program",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.robosuite_bridge",
+    "geoevo.slider_program",
+    "geoevo.r0",
+    "geoevo.capabilities",
+    "geoevo.experiments",
+    "geoevo.evaluation",
+    "geoevo.learn",
+    "geoevo.m3_compare",
+    "geoevo.m3_report",
+    "geoevo.m3_supplement",
+    "geoevo.m3_supplement_report",
+    "geoevo.m3_actor",
+    "geoevo.actor_batch",
+    "geoevo.open_actor",
+    "geoevo.open_budget",
+    "geoevo.open_compare"
+  ],
+  "initial_q": "shallow",
+  "strong_u": "feedback",
+  "backup_u": "fallback",
+  "workers": 6,
+  "block_workers": 3,
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "groups": {"s0": "compliant", "s1": "stiff"},
+  "blocks": {
+    "B1": {
+      "development": {"s0": 34001, "s1": 34002},
+      "free_source": {"s0": [34003, 34004, 34005], "s1": [34006, 34007, 34008]},
+      "selection": {"s0": [34011, 34012], "s1": [34013]},
+      "confirmation": {"s0": [34021, 34022], "s1": [34023, 34024]},
+      "diagnosis": {"s0": [34031, 34032], "s1": [34033, 34034]}
+    },
+    "B2": {
+      "development": {"s0": 34102, "s1": 34101},
+      "free_source": {"s0": [34103, 34104, 34105], "s1": [34106, 34107, 34108]},
+      "selection": {"s0": [34111], "s1": [34112, 34113]},
+      "confirmation": {"s0": [34121, 34122], "s1": [34123, 34124]},
+      "diagnosis": {"s0": [34131, 34132], "s1": [34133, 34134]}
+    },
+    "B3": {
+      "development": {"s0": 34201, "s1": 34202},
+      "free_source": {"s0": [34203, 34204, 34205], "s1": [34206, 34207, 34208]},
+      "selection": {"s0": [34211, 34212], "s1": [34214]},
+      "confirmation": {"s0": [34221, 34222], "s1": [34223, 34224]},
+      "diagnosis": {"s0": [34231, 34232], "s1": [34233, 34234]}
+    }
+  },
+  "allocation": {
+    "shared_requests_per_block": 8,
+    "actor_proposals_per_arm_and_block": 4,
+    "source_requests_by_proposal": [4, 6, 2, 4],
+    "selection_requests_per_arm_and_shared_parent": 3,
+    "confirmation_requests_per_arm_and_block": 4,
+    "diagnostic_matched_pairs_per_block": 4
+  },
+  "selection_rule": {
+    "route": "On own source and common source, enumerate all fixed paths and shallow routes supported by the real matched cross table, including initial fallback plus newly learned controls. Require both leaves supported and an independently calibrated minimum separation in public reading. Rank lower violation rate, higher full success, lower steps, then simpler graph and stable identity.",
+    "candidate": "Independently match three selection inputs for one source-ranked candidate and the common parent. Compare group macro-averages. Freeze the candidate when all native outcomes are trustworthy, its violations are zero, it preserves each matched parent success, and it strictly improves lexicographic violation rate, full success, then mean steps. Otherwise retain the common parent. All nine must be sealed before confirmation.",
+    "confirmation": "Evaluate the same four new initial states per block for all arms. To advance each independent block must have at least +1 A complete successes versus B and versus C and zero A violations. Require trusted native evidence and matched confirmed resets.",
+    "mechanism": "Use the same archived A cross table through U1. Hold the same A U1 in every leaf. The preserved program retains the source-leading old Q and threshold learned using the initial U pool. The reestimated program chooses a supported Q for fixed U1 from those same recorded paths. Execute both from independent resets and match public entry before the trials. Report outcomes, actions and readouts separately from the open comparison.",
+    "failure": "Preserve every original proposal and action attempt. If an actor entry returns absent or invalid candidate code, execute the planned budget on an explicitly marked available fallback with no extra model entry. Facility recovery requires host disposition and the original assignment; a verified native program or task failure stays at its original outcome."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "frozen-capability-delivery",
+  "parent_budget": "outputs/framework-integration-pilot/budget.json",
+  "parent_checkpoint": "outputs/framework-integration-pilot/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {
+    "physical_launches": 3723, "experiment_actor_entries": 440, "input": 24000000, "output": 4000000
+  },
+  "limits": {"physical_launches": 4, "experiment_actor_entries": 0, "input": 0, "output": 0},
+  "physical_allocation": {"m2_known": 1, "v6_known": 1, "facilities": 2},
+  "concurrency": {"simulation_default": 1, "simulation_max": 1},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa", "PYOPENGL_PLATFORM": "osmesa", "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1"
+  }
+}

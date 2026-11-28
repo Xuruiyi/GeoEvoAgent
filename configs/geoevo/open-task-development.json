@@ -1,0 +1,88 @@
+{
+  "id": "open-bounded-locked-button-development-v1",
+  "purpose": "Check the existing bearing lock with a compliant and a stiff successor. A matched common shallow press tests whether stiffness changes actual contacted stroke. Compare a compliant hand-written regulated path with the visual-feedback starting program.",
+  "worker_module": "geoevo.open_task",
+  "policy_module": "geoevo.open_task_policy",
+  "starting_program": {
+    "reference_path": "reference",
+    "starting_path": "strong",
+    "common_program": "geoevo.open_task.compile_free(geoevo.open_task.SHARED_FREE_SOURCE)",
+    "common_q": "empty",
+    "common_u": "feedback"
+  },
+  "freeze_modules": [
+    "geoevo.m3_supplement",
+    "geoevo.open_task",
+    "geoevo.open_task_policy",
+    "geoevo.open_task_report",
+    "geoevo.m3_lock_reach",
+    "geoevo.m3_lock_reach_report",
+    "geoevo.m3_lock_reach_policy",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy_v2_1",
+    "geoevo.m3_lock_policy_v2",
+    "geoevo.stop_scene",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.m3_supplement_report",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.r0",
+    "geoevo.slider_program"
+  ],
+  "conditions": ["compliant", "stiff"],
+  "fixture": {
+    "parent": "outputs/m3-lock-reach/confirmation-locked-button/passage-quality.json",
+    "parent_m2": "outputs/batch2/baseline-m2-parent-1/",
+    "button_stiffness_n_per_m": {"compliant": 160.0, "stiff": 950.0},
+    "common_button_travel_limit_m": 0.015,
+    "rail_by_seed_parity": {"even": "negative", "odd": "positive"},
+    "policy_observations": "Identical public robot state, RGB-D and motion results. Physical condition, reset seed, native stroke, contact and latch scores remain on the host."
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_steps": 900,
+    "timeout_s": 240,
+    "workers": 18,
+    "development_slots": 24,
+    "confirmation_slots": 0,
+    "experiment_actor_calls": 0
+  },
+  "stages": {
+    "development-bounded-spring-screen": {
+      "partition": "open-task-development-screen",
+      "cells": [
+        [33001, "compliant"],
+        [33001, "stiff"],
+        [33002, "compliant"],
+        [33002, "stiff"]
+      ],
+      "paths": [
+        {"id": "reference", "args": ["reference"], "q": "empty"},
+        {"id": "strong", "args": ["strong"], "q": "empty"}
+      ]
+    }
+  },
+  "future_development_reserve": {
+    "launches": 16,
+    "seed_range": [33003, 33024],
+    "purpose": "Use disjoint layouts for independent response calibration and to check any justified repairs. Freeze exact slots, shared repairs and source for each later wave before dispatch."
+  },
+  "criteria": {
+    "full_request": "Initially closed. Open at least 75 mm, then the raised pawl bears at least 0.35 N for three unloaded control ticks. Maintain carrying and avoid robot–slider contact after the qualifying latch. Physically contact the cap and stroke at least 9 mm during bearing, never exceed 15 mm at integrator resolution, release within 3 mm without contact, and lift the free hand to at least 1.015 m in world coordinates.",
+    "physical_gap": "Within each of two independent shared layouts, the same bounded shallow command produces at least 1.0 mm more contacted button stroke in the compliant spring than the stiff spring. Both readings must be actual contacts after native latch and before release.",
+    "rail_balance": "Both mirror directions must be equally represented in each stiffness group among the matched valid layouts.",
+    "reference": "On the final independently frozen development panel the hand reference completes at least 4/4 matched full requests with zero constraints, across two layouts and both stiffnesses.",
+    "starting_room": "On that same panel the frozen normal starting program has a physical complete-request failure or violation against a clean matched reference. Independent native trace must show insufficient contacted actuation or physical overtravel. Parsing, facility and pure-cost differences do not qualify.",
+    "public_fairness": "Synchronize each development-verified simple correction to the starting and common policies before their final panel. All the arms have identical public observations, inline trial, control edits, recovery and frozen reuse. The independent hand reference and native evaluations are not exposed to experiment actors.",
+    "noise_resolution": "Freeze using independent final development shallow-probe receipts after measuring two distinct layout seeds in each stiffness group. The positive resolution in meters is the larger of 0.0005 and the maximum within-stiffness range of accepted public shallow hand-height residuals. Equal repeats of the reference and starting program on a layout contribute one reading after matching the pre-probe prefix. No learning, selection, mechanism or confirmation outcomes may tune this floor.",
+    "stop": "The screen diagnoses faults and does not itself admit a task. Admit only after the final independently registered panel establishes reference, physically attributable starting room, repeated physical contrast and deployable resolution. Stop at 24 physical starts, including facility failures. If no task passes, report all attempted slots and preserve model budget."
+  }
+}

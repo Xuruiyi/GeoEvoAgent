@@ -1,0 +1,29 @@
+{
+  "id": "mirrored-rocker-physical-admission-20261125",
+  "parent_checkpoint": "outputs/retainer-pilot/budget.json",
+  "parent_budget": "outputs/retainer-pilot/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {
+    "physical_launches": 3857,
+    "experiment_actor_entries": 440,
+    "input": 24000000,
+    "output": 4000000
+  },
+  "limits": {
+    "physical_launches": 40,
+    "experiment_actor_entries": 0,
+    "input": 0,
+    "output": 0
+  },
+  "physical_allocation": {
+    "screen": 8,
+    "cross": 16,
+    "independent": 8,
+    "supplement_or_recovery": 8
+  },
+  "concurrency": {
+    "simulation_default": 18,
+    "simulation_max": 24
+  },
+  "scope": "CPU/GPU Robosuite physical diagnosis only, with zero experimental actor entries, access probes or tokens. Reuse the M0/M1/M2 and ASPIRE entry, including archived M2 parent-1 evidence. All previous panels retain their original denominators. Formal v6 (8 slots) and M4 remain sealed. Learning, evaluation, real robot, new sensors/services/actions, and extra budget need separate authority."
+}

@@ -1,0 +1,217 @@
+{
+  "id": "retainer-open-learning-comparison-v1",
+  "task": "geoevo.retainer_task",
+  "task_sources": [
+    "geoevo.retainer_task",
+    "geoevo.retainer_policy",
+    "geoevo.retainer_report",
+    "geoevo.m3_lock_reach",
+    "geoevo.m3_lock_reach_report",
+    "geoevo.m3_lock_reach_policy",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy_v2_1",
+    "geoevo.m3_lock_policy_v2",
+    "geoevo.stop_scene",
+    "geoevo.stop_program",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.robosuite_bridge",
+    "geoevo.slider_program",
+    "geoevo.r0",
+    "geoevo.capabilities",
+    "geoevo.experiments",
+    "geoevo.evaluation",
+    "geoevo.learn",
+    "geoevo.m3_compare",
+    "geoevo.m3_report",
+    "geoevo.m3_supplement",
+    "geoevo.m3_supplement_report",
+    "geoevo.m3_actor",
+    "geoevo.actor_batch",
+    "geoevo.open_actor",
+    "geoevo.open_budget",
+    "geoevo.open_compare"
+  ],
+  "initial_q": "short_release",
+  "strong_u": "feedback",
+  "backup_u": "indexed",
+  "workers": 6,
+  "block_workers": 3,
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "groups": {
+    "s0": "retained",
+    "s1": "returning"
+  },
+  "blocks": {
+    "B1": {
+      "development": {
+        "s0": 35301,
+        "s1": 35302
+      },
+      "free_source": {
+        "s0": [
+          35303,
+          35304,
+          35305
+        ],
+        "s1": [
+          35306,
+          35307,
+          35308
+        ]
+      },
+      "selection": {
+        "s0": [
+          35311,
+          35312
+        ],
+        "s1": [
+          35313
+        ]
+      },
+      "confirmation": {
+        "s0": [
+          35321,
+          35322
+        ],
+        "s1": [
+          35323,
+          35324
+        ]
+      },
+      "diagnosis": {
+        "s0": [
+          35331,
+          35332
+        ],
+        "s1": [
+          35333,
+          35334
+        ]
+      }
+    },
+    "B2": {
+      "development": {
+        "s0": 35402,
+        "s1": 35401
+      },
+      "free_source": {
+        "s0": [
+          35403,
+          35404,
+          35405
+        ],
+        "s1": [
+          35406,
+          35407,
+          35408
+        ]
+      },
+      "selection": {
+        "s0": [
+          35411
+        ],
+        "s1": [
+          35412,
+          35413
+        ]
+      },
+      "confirmation": {
+        "s0": [
+          35421,
+          35422
+        ],
+        "s1": [
+          35423,
+          35424
+        ]
+      },
+      "diagnosis": {
+        "s0": [
+          35431,
+          35432
+        ],
+        "s1": [
+          35433,
+          35434
+        ]
+      }
+    },
+    "B3": {
+      "development": {
+        "s0": 35501,
+        "s1": 35502
+      },
+      "free_source": {
+        "s0": [
+          35503,
+          35504,
+          35505
+        ],
+        "s1": [
+          35506,
+          35507,
+          35508
+        ]
+      },
+      "selection": {
+        "s0": [
+          35511,
+          35512
+        ],
+        "s1": [
+          35514
+        ]
+      },
+      "confirmation": {
+        "s0": [
+          35521,
+          35522
+        ],
+        "s1": [
+          35523,
+          35524
+        ]
+      },
+      "diagnosis": {
+        "s0": [
+          35531,
+          35532
+        ],
+        "s1": [
+          35533,
+          35534
+        ]
+      }
+    }
+  },
+  "allocation": {
+    "shared_requests_per_block": 8,
+    "actor_proposals_per_arm_and_block": 4,
+    "source_requests_by_proposal": [
+      4,
+      6,
+      2,
+      4
+    ],
+    "selection_requests_per_arm_and_shared_parent": 3,
+    "confirmation_requests_per_arm_and_block": 4,
+    "diagnostic_matched_pairs_per_block": 4
+  },
+  "selection_rule": {
+    "route": "On own source and common source, enumerate all fixed paths and shallow routes supported by the real matched cross table, including initial fallback plus newly learned controls. Require both leaves supported and an independently calibrated minimum separation in public reading. Rank lower violation rate, higher full success, lower steps, then simpler graph and stable identity.",
+    "candidate": "Independently match three selection inputs for one source-ranked candidate and the common parent. Compare group macro-averages. Freeze the candidate when all native outcomes are trustworthy, its violations are zero, it preserves each matched parent success, and it strictly improves lexicographic violation rate, full success, then mean steps. Otherwise retain the common parent. All nine must be sealed before confirmation.",
+    "confirmation": "Evaluate the same four new initial states per block for all arms. To advance each independent block must have at least +1 A complete successes versus B and versus C and zero A violations. Require trusted native evidence and matched confirmed resets.",
+    "mechanism": "Use the same archived A cross table through U1. Hold the same A U1 in every leaf. The preserved program retains the source-leading old Q and threshold learned using the initial U pool. The reestimated program chooses a supported Q for fixed U1 from those same recorded paths. Execute both from independent resets and match public entry before the trials. Report outcomes, actions and readouts separately from the open comparison.",
+    "failure": "Preserve every original proposal and action attempt. If an actor entry returns absent or invalid candidate code, execute the planned budget on an explicitly marked available fallback with no extra model entry. Facility recovery requires host disposition and the original assignment; a verified native program or task failure stays at its original outcome."
+  },
+  "max_steps": 1100,
+  "timeout_s": 210
+}

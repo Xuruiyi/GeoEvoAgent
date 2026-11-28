@@ -1,0 +1,83 @@
+{
+  "id": "retainer-development-grasp-v3",
+  "worker_module": "geoevo.retainer_task",
+  "policy_module": "geoevo.retainer_policy",
+  "conditions": [
+    "retained",
+    "returning"
+  ],
+  "freeze_modules": [
+    "geoevo.retainer_task",
+    "geoevo.retainer_policy",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.m3_supplement",
+    "geoevo.m3_report",
+    "geoevo.evaluation",
+    "geoevo.r0",
+    "geoevo.slider_program",
+    "geoevo.capabilities"
+  ],
+  "limits": {
+    "max_steps": 950,
+    "timeout_s": 210,
+    "development_slots": 4,
+    "confirmation_slots": 0,
+    "workers": 4
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "criteria": {
+    "entry": "Fresh seeded normal closed carrier with a loose payload on the tray. Identical tray, cube, pad and appearance across the two hidden passive joint settings at a matched seed. Same normal CaP entry for every program.",
+    "public": "128 x 128 calibrated agentview RGB-D, robot state, time, existing joint motion and gripper primitives. Public images before and after Q and successor; no true condition, joints of objects, force sensor, or evaluation fields.",
+    "full_request": "Tab contact at 60 mm travel or more, three subsequent gripper-clear control ticks, bilateral grasp lifting the cube to world Z at least 0.90 m, blue pad contact within 23 mm on each axis and no bilateral grasp for four stable ticks at speed at most 0.02 m/s, final hand above world Z 0.995 m without contact with cube or tray, and no physical violation.",
+    "constraints": "No carrier travel above 105 mm at integrator resolution. No unsupported, ungrasped cube below tray-height band and outside the tray footprint before a qualifying lift. No transporting the grasped cube to lift height before qualifying unload.",
+    "reference": "Handwritten short and long push then independent full push, rebind green cube and execute pickup, transfer, release and clearance. Strong normal program shares all working public geometry and manipulation fixes. Indexed alternate tests dependence on measured spring return and approach target.",
+    "physical_contrast": "On matched entries compare post-contact, post-unload carrier and cube, with matched contact command. Development evidence of a relevant effect requires at least 12 mm in actual carrier and cube X after Q and an observed effect on a later pickup/placement trajectory or result. A pure step difference is reported as cost.",
+    "public_resolution": "Minimum operational resolution 6 mm. On two new matched layouts, use the maximum of that floor and largest within-condition range of the same public trial readout in meters. A threshold requires both groups to clear the resulting resolution. Scope is this camera, layout range, controller and registered trials.",
+    "independent_gate": "Only after screen and cross: four clean matched reference requests spanning two hidden conditions and two new layouts, physical contrast repeated, reproducibly separable public readout at frozen resolution, and at least one matched clean reference against a physically attributable complete failure or real violation of the strengthened freeze. Parsing, facility, and cost effects are separate.",
+    "recovery": "Reconcile native ID, outcome and partial steps first. Proven facility faults may be retried as the original slot with prior launch and new launch both charged under development 40. Program or physical failures retain their outcomes. Use new versions and stage schedules for policy/scene fixes.",
+    "stop": "This screen cannot admit the task. Advance to the cross only on physically actionable screening evidence or a specific recoverable facility fault. Close on shared full coverage after independent verification, irreproducible reference or absence of a decision-changing response, and by development launch 40. At most one registered backup with a different localized mechanism.",
+    "stage_basis": "Remaining four targeted corroboration slots. Native v2 showed actual collision with the red tab during descent. Rotate the jaws 90 degrees on the high approach to shrink the footprint facing the tab. Set a common 950-step cap to leave the same opportunity to complete after a separate bounded trial. Preserve the prior four v2 results."
+  },
+  "stages": {
+    "development-grasp": {
+      "partition": "retainer-grasp-corroboration",
+      "cells": [
+        [
+          35003,
+          "retained"
+        ],
+        [
+          35003,
+          "returning"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "reference",
+          "q": "short_release",
+          "args": [
+            "short_release",
+            "reference"
+          ]
+        },
+        {
+          "id": "strong",
+          "args": [
+            "empty",
+            "strong"
+          ]
+        }
+      ]
+    }
+  },
+  "policy_revision": "retainer-public-v3"
+}

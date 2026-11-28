@@ -1,0 +1,82 @@
+{
+  "id": "slider-resistance-r1-v1",
+  "source_configuration": "configs/geoevo/r0.json",
+  "task": "slider_open_and_clear:0",
+  "robosuite_revision": "a498b087d4bc5a3981e3d27030d09bc537a537f3",
+  "output_root": "outputs/r1",
+  "e1": {
+    "partition": "e0",
+    "q": ["empty", "nudge", "push_back"],
+    "u": ["feedback", "waypoints"],
+    "max_q_nodes": 1,
+    "same_evidence": ["development_receipts", "q_u_source_versions", "public_scalar_readout", "physical_entry", "controller_limits"],
+    "method": ["fixed_cell_means", "v0_router", "complete_one_threshold_enumeration"],
+    "thresholds": "Midpoints of consecutive distinct valid source-development responses. The low leaf includes equality. A split stops before U on invalid public readout. Full-request early stops remain failures.",
+    "design": "Equal-weight condition and public-goal cells. Attribute outcomes to traversed logged paths from the fixed crossed design. An absent Q/U cell leaves the corresponding policy unsupported. Any new adaptive logs require their registered design-probability estimator.",
+    "minimum_independent_validation": "Only after the E0 gate, execute each selected fixed policy from independent resets on the same validation slots.",
+    "scientific_scope": "Fixed-pool replay diagnoses routing. Trial generation and autonomous learning require the gated physical comparisons."
+  },
+  "physical_gate": {
+    "requires": "An active-probe slice explicitly supported by the R0 registration and complete panel summary",
+    "scale": "At most one supported public goal, both registered physics conditions. If several trials pass, use the first in R0's registered goal then trial ordering.",
+    "if_negative_or_ambiguous": "Preserve E1 and source costs. Stop active-probe E2 comparisons. A separate H3 cost slice may qualify under the conditions below.",
+    "other_prerequisites": ["shared running ASPIRE actor", "frozen public-compatible parent source", "independent selection slots", "same task control and scoring"]
+  },
+  "e2": {
+    "learning_repetitions_per_method": 1,
+    "arms": {
+      "fixed_q": "Keep the supported fixed Q and public readout. Allow legal feedback, local functions, parent control reuse and candidate U replacements.",
+      "strong_aspire": "Give the same public goal, program sources, anonymous development outcomes and limits. Allow the unstructured CaP actor to omit, retain, redesign or inline active probing, revise control, use local helpers, store structured experience and reuse frozen source.",
+      "joint": "Offer Q and U proposals from the same available control-result workset. Update the workset with actual crossed execution and recompile an at-most-one-node decision."
+    },
+    "shared_limits": {
+      "max_model_calls_per_arm": 2,
+      "max_model_candidates_per_arm": 2,
+      "max_added_dev_requests_per_arm": 8,
+      "added_dev_requests_per_condition": 4,
+      "selection_seeds": [31, 32],
+      "selection_requests_per_arm": 4,
+      "max_steps_per_request": 420,
+      "timeout_s_per_request": 110,
+      "actor_model": "One common, recorded ASPIRE actor model and reasoning setting",
+      "max_actor_input_utf8_bytes": 32768,
+      "max_actor_response_utf8_bytes": 8192,
+      "max_actor_wall_s_per_call": 180,
+      "count_failed_attempts": true
+    },
+    "inputs": ["frozen parent program and reusable source", "identical E0 common starting data counted once per arm", "public task and API schemas", "anonymous block results"],
+    "source_working_data": "Each autonomous arm receives only its own added development outcomes. The common start is identical. Candidate selection and independent validation are separate.",
+    "selection_rule": "Prefer lower constraint rate, then better complete-request success, then fewer actual control steps for equal success. Resolve ties in favor of the already verified parent."
+  },
+  "h3": {
+    "arms": {
+      "retain": "Keep the parent Q, readout, thresholds and invalid-sensor rule while assigning leaf controls from the enlarged pool, including the same new U.",
+      "reestimate": "Re-estimate the Q, threshold or leaf structure from the same enlarged pool and donor data under the same depth-one cap."
+    },
+    "candidate_requirement": "A generated new U and a supported old routed structure on the registered slice",
+    "common_coverage_cost_gate": {
+      "required_repeats": 2,
+      "minimum_response_gap_m": 0.005,
+      "eligibility": "No-probe common feedback covers the entire R0 panel. The same old nonempty Q followed by the common feedback control succeeds in both conditions on the selected goal, with all crossed public U entry and response observations present and separated by the stated gap. A real new actor U must be compatible with the shared physical entry and goal.",
+      "scope": "Compare retaining the old Q with the same new U against re-estimating Q using the same new U and donor measurements. A fixed old Q supports a probe-cost analysis."
+    },
+    "shared_donor": {
+      "q": ["empty", "parent_q"],
+      "repeats_per_q_condition": 1,
+      "max_requests": 4,
+      "entry": "Independent resets from the real pre-Q entry; physically execute the recorded Q and then continue with the new U. Reuse identical existing measured requests when available."
+    },
+    "independent_validation": {
+      "seeds": [33, 34],
+      "requests_per_arm": 4,
+      "entry": "Independent resets from the pre-Q entry. An omitted Q executes no trial actions.",
+      "outcomes": ["complete_request_success", "actual_probe_actions", "control_steps", "wall_s", "constraints", "failures"]
+    }
+  },
+  "reporting": {
+    "denominator": "All assigned requests, including failed prefixes, stops and missing terminal evidence. Attribute facility errors and preserve raw receipts.",
+    "primary": "Complete-request success with matched validation slots. Give per-condition counts and uncertainty for fixed-program replay. Source-learning repetition is one.",
+    "resources": ["model_calls", "model_tokens_when_available", "candidate_sources", "resets", "complete_requests", "control_steps", "wall_s", "public_tool_calls"],
+    "artifacts": ["registration.json", "summary.json", "frozen_sources", "request_receipts", "upstream_run_ids"]
+  }
+}

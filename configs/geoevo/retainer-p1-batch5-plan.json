@@ -1,0 +1,736 @@
+{
+  "id": "v3-batch5-retainer-p1",
+  "sampling_high_minimums_m": {
+    "opening_m": 0.075,
+    "clearance_m": 0.152
+  },
+  "blocks": {
+    "b1": {
+      "initialize": {
+        "low_y": [
+          57002,
+          "retained"
+        ],
+        "high_y": [
+          57007,
+          "returning"
+        ]
+      },
+      "learning": {
+        "DEC": [
+          {
+            "low_y": [
+              57015,
+              "retained"
+            ],
+            "high_y": [
+              57046,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57016,
+              "retained"
+            ],
+            "high_y": [
+              57067,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57018,
+              "retained"
+            ],
+            "high_y": [
+              57078,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57019,
+              "retained"
+            ],
+            "high_y": [
+              57127,
+              "returning"
+            ]
+          }
+        ],
+        "BAL": [
+          {
+            "low_y": [
+              57020,
+              "retained"
+            ],
+            "high_y": [
+              57130,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57021,
+              "retained"
+            ],
+            "high_y": [
+              57133,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57022,
+              "retained"
+            ],
+            "high_y": [
+              57162,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57024,
+              "retained"
+            ],
+            "high_y": [
+              57197,
+              "returning"
+            ]
+          }
+        ],
+        "ENT": [
+          {
+            "low_y": [
+              57026,
+              "retained"
+            ],
+            "high_y": [
+              57208,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57028,
+              "retained"
+            ],
+            "high_y": [
+              57219,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57029,
+              "retained"
+            ],
+            "high_y": [
+              57230,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57030,
+              "retained"
+            ],
+            "high_y": [
+              57264,
+              "returning"
+            ]
+          }
+        ],
+        "SRC": [
+          {
+            "low_y": [
+              57031,
+              "retained"
+            ],
+            "high_y": [
+              57276,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57034,
+              "retained"
+            ],
+            "high_y": [
+              57368,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57035,
+              "retained"
+            ],
+            "high_y": [
+              57374,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              57038,
+              "retained"
+            ],
+            "high_y": [
+              57390,
+              "returning"
+            ]
+          }
+        ]
+      },
+      "selection": {
+        "low_y": [
+          57004,
+          "retained"
+        ],
+        "high_y": [
+          57017,
+          "returning"
+        ]
+      },
+      "confirmation": {
+        "low_y": [
+          57010,
+          "retained"
+        ],
+        "high_y": [
+          57037,
+          "returning"
+        ]
+      },
+      "target": [
+        [
+          57039,
+          "retained"
+        ],
+        [
+          57401,
+          "returning"
+        ],
+        [
+          57040,
+          "retained"
+        ],
+        [
+          57521,
+          "returning"
+        ]
+      ]
+    },
+    "b2": {
+      "initialize": {
+        "low_y": [
+          58002,
+          "retained"
+        ],
+        "high_y": [
+          58014,
+          "returning"
+        ]
+      },
+      "learning": {
+        "DEC": [
+          {
+            "low_y": [
+              58010,
+              "retained"
+            ],
+            "high_y": [
+              58037,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58015,
+              "retained"
+            ],
+            "high_y": [
+              58067,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58016,
+              "retained"
+            ],
+            "high_y": [
+              58070,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58017,
+              "retained"
+            ],
+            "high_y": [
+              58081,
+              "returning"
+            ]
+          }
+        ],
+        "BAL": [
+          {
+            "low_y": [
+              58018,
+              "retained"
+            ],
+            "high_y": [
+              58108,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58020,
+              "retained"
+            ],
+            "high_y": [
+              58191,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58022,
+              "retained"
+            ],
+            "high_y": [
+              58196,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58023,
+              "retained"
+            ],
+            "high_y": [
+              58233,
+              "returning"
+            ]
+          }
+        ],
+        "ENT": [
+          {
+            "low_y": [
+              58025,
+              "retained"
+            ],
+            "high_y": [
+              58257,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58028,
+              "retained"
+            ],
+            "high_y": [
+              58271,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58036,
+              "retained"
+            ],
+            "high_y": [
+              58280,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58038,
+              "retained"
+            ],
+            "high_y": [
+              58318,
+              "returning"
+            ]
+          }
+        ],
+        "SRC": [
+          {
+            "low_y": [
+              58040,
+              "retained"
+            ],
+            "high_y": [
+              58344,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58042,
+              "retained"
+            ],
+            "high_y": [
+              58346,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58046,
+              "retained"
+            ],
+            "high_y": [
+              58348,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              58048,
+              "retained"
+            ],
+            "high_y": [
+              58349,
+              "returning"
+            ]
+          }
+        ]
+      },
+      "selection": {
+        "low_y": [
+          58005,
+          "retained"
+        ],
+        "high_y": [
+          58024,
+          "returning"
+        ]
+      },
+      "confirmation": {
+        "low_y": [
+          58007,
+          "retained"
+        ],
+        "high_y": [
+          58034,
+          "returning"
+        ]
+      },
+      "target": [
+        [
+          58050,
+          "retained"
+        ],
+        [
+          58398,
+          "returning"
+        ],
+        [
+          58051,
+          "retained"
+        ],
+        [
+          58423,
+          "returning"
+        ]
+      ]
+    },
+    "b3": {
+      "initialize": {
+        "low_y": [
+          59001,
+          "retained"
+        ],
+        "high_y": [
+          59095,
+          "returning"
+        ]
+      },
+      "learning": {
+        "DEC": [
+          {
+            "low_y": [
+              59011,
+              "retained"
+            ],
+            "high_y": [
+              59121,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59012,
+              "retained"
+            ],
+            "high_y": [
+              59158,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59018,
+              "retained"
+            ],
+            "high_y": [
+              59163,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59019,
+              "retained"
+            ],
+            "high_y": [
+              59164,
+              "returning"
+            ]
+          }
+        ],
+        "BAL": [
+          {
+            "low_y": [
+              59022,
+              "retained"
+            ],
+            "high_y": [
+              59242,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59024,
+              "retained"
+            ],
+            "high_y": [
+              59276,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59026,
+              "retained"
+            ],
+            "high_y": [
+              59289,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59027,
+              "retained"
+            ],
+            "high_y": [
+              59294,
+              "returning"
+            ]
+          }
+        ],
+        "ENT": [
+          {
+            "low_y": [
+              59028,
+              "retained"
+            ],
+            "high_y": [
+              59298,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59029,
+              "retained"
+            ],
+            "high_y": [
+              59317,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59032,
+              "retained"
+            ],
+            "high_y": [
+              59353,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59034,
+              "retained"
+            ],
+            "high_y": [
+              59358,
+              "returning"
+            ]
+          }
+        ],
+        "SRC": [
+          {
+            "low_y": [
+              59039,
+              "retained"
+            ],
+            "high_y": [
+              59366,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59042,
+              "retained"
+            ],
+            "high_y": [
+              59399,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59045,
+              "retained"
+            ],
+            "high_y": [
+              59434,
+              "returning"
+            ]
+          },
+          {
+            "low_y": [
+              59047,
+              "retained"
+            ],
+            "high_y": [
+              59449,
+              "returning"
+            ]
+          }
+        ]
+      },
+      "selection": {
+        "low_y": [
+          59002,
+          "retained"
+        ],
+        "high_y": [
+          59098,
+          "returning"
+        ]
+      },
+      "confirmation": {
+        "low_y": [
+          59005,
+          "retained"
+        ],
+        "high_y": [
+          59100,
+          "returning"
+        ]
+      },
+      "target": [
+        [
+          59049,
+          "retained"
+        ],
+        [
+          59476,
+          "returning"
+        ],
+        [
+          59050,
+          "retained"
+        ],
+        [
+          59485,
+          "returning"
+        ]
+      ]
+    }
+  },
+  "direction_review": {
+    "version": "retainer-observable-direction-v1",
+    "requirements": {
+      "retainer_pick_from_left": {
+        "frame": "robot0_base",
+        "from_vector": [
+          0,
+          1,
+          0
+        ],
+        "corridor": {
+          "outer_offset_m": 0.075,
+          "inner_offset_m": 0.032,
+          "max_lateral_error_m": 0.027,
+          "height_above_payload_center_m": [
+            0.012,
+            0.098
+          ]
+        },
+        "opening_required_through": "lift",
+        "tab_half_xy_m": [
+          0.017,
+          0.018
+        ],
+        "nominal_centerline_relative_x_m": 0.0,
+        "nominal_centerline_signed_y_m": [
+          0.018,
+          0.102
+        ],
+        "geometry_required": "no carrier or payload contact on physical ingress"
+      },
+      "retainer_pick_from_right": {
+        "frame": "robot0_base",
+        "from_vector": [
+          0,
+          -1,
+          0
+        ],
+        "corridor": {
+          "outer_offset_m": 0.075,
+          "inner_offset_m": 0.032,
+          "max_lateral_error_m": 0.027,
+          "height_above_payload_center_m": [
+            0.012,
+            0.098
+          ]
+        },
+        "opening_required_through": "lift",
+        "tab_half_xy_m": [
+          0.017,
+          0.018
+        ],
+        "nominal_centerline_relative_x_m": -0.016,
+        "nominal_centerline_signed_y_m": [
+          0.018,
+          0.102
+        ],
+        "geometry_required": "no carrier or payload contact on physical ingress"
+      }
+    }
+  },
+  "convergence_policy": {
+    "pre_dispatch": "insufficient_discrimination_leaves_plan_unregistered",
+    "sampling": "keep_registered_tie_order_and_report_observed_convergence",
+    "before_target": "stop_block_if_any_DEC_control_first_choice_converges_in_all_contexts",
+    "replacement": "keep_unspent_slots_when_no_actual_same_context_DEC_ENT_action_difference"
+  }
+}

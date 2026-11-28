@@ -1,0 +1,23 @@
+{
+  "kind": "geoevo-alignment-study-v1",
+  "id": "alignment-p0-v1",
+  "phase": "p0",
+  "parent_budget": "outputs/d0-donor-admission/budget.json",
+  "exclusion_registration": "outputs/retainer-capability-delivery/pilot-registration.json",
+  "limits": {"physical_launches": 36, "experiment_actor_entries": 0, "input": 0, "output": 0},
+  "slot_limits": {"max_steps": 800, "timeout_s": 180},
+  "workers": 4,
+  "layouts": {
+    "p0-development": [[52001, "positive"], [52002, "negative"]],
+    "p0-qualification": [[52003, "positive"], [52004, "negative"]],
+    "p0-target": [[52005, "positive"], [52006, "negative"]]
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}

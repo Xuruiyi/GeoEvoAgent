@@ -1,0 +1,20 @@
+{
+  "id": "retainer-directional-qualification-v1",
+  "parent_settlement": "outputs/alignment-v3/settlement.json",
+  "exclusion_registration": "outputs/alignment-v3/p0-v3/pilot-registration.json",
+  "layouts": {
+    "source-development": [53001, 53002],
+    "source-qualification": [53003, 53004],
+    "target-qualification": [53005, 53006]
+  },
+  "slot_limits": {"max_steps": 1100, "timeout_s": 210},
+  "proposed_limits": {
+    "physical_launches": 40,
+    "control_steps": 44000,
+    "worker_seconds": 8400,
+    "experiment_actor_entries": 0,
+    "probes": 0,
+    "real_robot_runs": 0,
+    "facility_recovery": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "backend": "codex exec",
+  "cli_version": "codex-cli 0.172.0",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "timeout_s": 180,
+  "max_input_bytes": 49152,
+  "max_output_bytes": 8192,
+  "max_calls": 36,
+  "max_model_input": 1800000,
+  "max_model_output": 360000,
+  "offline_upper_bound": {"input": 50000, "output": 10000}
+}

@@ -1,0 +1,34 @@
+{
+  "id": "framework-integration-pilot",
+  "parent_budget": "outputs/gate-egress-program/budget.json",
+  "parent_checkpoint": "outputs/gate-egress-program/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {"physical_launches": 3741, "experiment_actor_entries": 440, "input": 24000000, "output": 4000000},
+  "limits": {"physical_launches": 400, "experiment_actor_entries": 44, "input": 2200000, "output": 440000},
+  "physical_allocation": {
+    "reference": 12, "development": 12, "cross": 16, "independent": 8, "diagnostics": 8,
+    "three_arm": 264, "initial_completion": 12, "empty_completion": 12, "fixed_u": 48,
+    "m2_regression": 1, "facilities": 7
+  },
+  "exclusive_cost_allocation": 24,
+  "model_allocation": {
+    "probes": {"experiment_actor_entries": 2, "input": 100000, "output": 20000},
+    "three_arm": {"experiment_actor_entries": 36, "input": 1800000, "output": 360000},
+    "fixed_u": {"experiment_actor_entries": 6, "input": 300000, "output": 60000}
+  },
+  "concurrency": {"simulation_default": 6, "simulation_max": 18, "model_default": 2, "model_max": 4},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa", "PYOPENGL_PLATFORM": "osmesa", "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"
+  },
+  "layout_partitions": {
+    "reference": [41001, 41002, 41003, 41004, 41005, 41006],
+    "development": [41007, 41008, 41009],
+    "cross": [41010, 41011],
+    "independent": [41012, 41013],
+    "diagnostics": [41014],
+    "cost_if_eligible": [41016, 41017, 41018, 41019]
+  },
+  "steps": 780,
+  "wall_s": 210
+}

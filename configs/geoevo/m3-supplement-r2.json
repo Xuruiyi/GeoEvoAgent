@@ -1,0 +1,58 @@
+{
+  "id": "m3-admission-supplement-r2-lock-and-press",
+  "round": 2,
+  "purpose": "Test whether the mirrored stop rail leaves a complete-request gap when an unloaded mechanical latch has to hold the slide open through real button actuation and clearance.",
+  "reason_for_round": "The button round's independent explicit and inline trajectories were identical on all matched pairs. Both failed the same low-stiffness held-out case after a shared calibrated readout error. Changing the common threshold cannot distinguish explicit Q from its inline execution. The new rail changes the physical successor while preserving equal public tools and control freedom.",
+  "prior_round_review": "outputs/m3-supplement/r1/confirmation/quality-review.json",
+  "worker_module": "geoevo.m3_lock_scene",
+  "policy_module": "geoevo.m3_lock_policy",
+  "freeze_modules": [
+    "geoevo.m3_supplement",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy",
+    "geoevo.stop_scene",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.r0",
+    "geoevo.slider_program"
+  ],
+  "conditions": ["negative", "positive"],
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_steps": 650,
+    "timeout_s": 165,
+    "workers": 18,
+    "development_slots": 24,
+    "confirmation_slots": 12,
+    "experiment_actor_calls": 0
+  },
+  "criteria": {
+    "physical_successor": "A passive pawl holds the independently measured rail at >=75 mm under its return spring with no gripper contact, pawl loaded by >=0.35 N for >=3 consecutive steps and <=2 mm pawl down stroke. Actual button contact reaches >=9 mm only after this latch, with no subsequent lock loss, button return to <=3 mm, and clear hand with the rail still held. The pawl face position and rail direction vary by hidden condition. Raw samples distinguish opening without latching, true pawl contact, button travel, and releasing the hand.",
+    "physical_negative": "The short mechanical control is an engineering diagnostic, not the strong comparison. Inspect whether it can reach nominal opening but fail to remain latched or finish the successor. Report reaching only a partial stage separately.",
+    "development_gate": "Require complete clean reference execution in both conditions. Inspect reference, explicit Q and strong feedback raw trajectories to identify whether remaining gaps are due to a verified plant/control issue or a real post-unload decision gap. A concrete correctable defect may use the remaining eight development slots after registering a version and new development cases. The old stop threshold is only a prior for this first development panel.",
+    "screening_gate": "Independent matched reference and adaptive paths both complete all cases without constraints. In the same condition the strong feedback has two independent complete failures or physical violations while adaptive succeeds without violations. Preserve public inspection, inline probe, correction and recovery, with any validated simple correction integrated before confirmation. A cost-only gap does not admit open learning.",
+    "stop": "Close the round at saturation, at a valid confirmation that does not meet the complete-request gap, or after the registered development capacity when no clean feasible reference can be demonstrated. Stop follows the second-round quality review. Open learning requires a passed screen. The existing formal holdout remains sealed."
+  },
+  "failure_handling": "Keep all planned slots, raw outcomes and launch costs. An explicitly verified infrastructure error alone may be replaced at the same assignment, with original and replacement receipts retained. No outcome-based retries. Independent confirmation uses new held-out geometry and frozen code.",
+  "stages": {
+    "development-physical": {
+      "partition": "m3-supplement-r2-development",
+      "cells": [[1421, "negative"], [1421, "positive"], [1533, "negative"], [1533, "positive"]],
+      "paths": [
+        {"id": "reference", "args": ["reference"], "q": "empty"},
+        {"id": "feedback", "args": ["feedback"], "q": "empty"},
+        {"id": "adaptive", "args": ["adaptive"], "q": "nudge"},
+        {"id": "short", "args": ["short"], "q": "empty"}
+      ]
+    }
+  }
+}

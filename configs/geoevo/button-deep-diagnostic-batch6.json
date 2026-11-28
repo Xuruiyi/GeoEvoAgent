@@ -1,0 +1,19 @@
+{
+  "id": "v3-batch6-button-deep-diagnostic",
+  "diagnostic": true,
+  "layouts": {"diagnostic": [54611, 54621]},
+  "workers": 2,
+  "protocol": "项目文档/归档/按钮专项/资格与证据.md",
+  "historical_calibration_archive": "outputs/v3-batch5/button-qualification",
+  "hypotheses": {
+    "side": "A near-horizontal public RGB-D cap bottom resolves the travel difference while the original views are occluded.",
+    "hand": "The original public proxy can link to actual braking under the same finer press schedule despite the prior deep error."
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "m3-lock-reach-v2-development",
+  "round": 2,
+  "window": "configs/geoevo/m3-lock-reach-window.json",
+  "purpose": "Separate a low-height gripper palm versus push-face collision from wrong-side binding. Preserve the rail and cap. Pitch the gripper back, press the exposed side of the cap, and bound the final approach and stroke. Use the public robot-side approach when the red plate is temporarily obscured.",
+  "worker_module": "geoevo.m3_lock_reach",
+  "policy_module": "geoevo.m3_lock_reach_policy",
+  "freeze_modules": [
+    "geoevo.m3_supplement",
+    "geoevo.m3_lock_reach",
+    "geoevo.m3_lock_reach_policy",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy_v2_1",
+    "geoevo.m3_lock_policy_v2",
+    "geoevo.stop_scene",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.r0",
+    "geoevo.slider_program"
+  ],
+  "conditions": [
+    "negative",
+    "positive"
+  ],
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_steps": 900,
+    "timeout_s": 240,
+    "workers": 18,
+    "development_slots": 24,
+    "confirmation_slots": 12,
+    "experiment_actor_calls": 0
+  },
+  "stages": {
+    "development-palm-clearance": {
+      "partition": "m3-lock-reach-development-palm-clearance",
+      "cells": [
+        [
+          32003,
+          "negative"
+        ],
+        [
+          32003,
+          "positive"
+        ],
+        [
+          32004,
+          "negative"
+        ],
+        [
+          32004,
+          "positive"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "reference-tilt-edge",
+          "args": [
+            "reference",
+            2
+          ],
+          "q": "empty"
+        }
+      ]
+    }
+  },
+  "parent_evidence": "outputs/m3-lock-reach/development-passage/passage-quality.json"
+}

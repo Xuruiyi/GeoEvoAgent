@@ -1,0 +1,60 @@
+{
+  "kind": "geoevo-alignment-study-v1",
+  "id": "alignment-p0-v2",
+  "phase": "p0",
+  "parent_budget": "outputs/alignment-v3/p0-v1/budget.json",
+  "exclusion_registration": "outputs/retainer-capability-delivery/pilot-registration.json",
+  "limits": {
+    "physical_launches": 36,
+    "experiment_actor_entries": 0,
+    "input": 0,
+    "output": 0
+  },
+  "slot_limits": {
+    "max_steps": 800,
+    "timeout_s": 180
+  },
+  "workers": 4,
+  "layouts": {
+    "p0-development": [
+      [
+        52011,
+        "positive"
+      ],
+      [
+        52012,
+        "negative"
+      ]
+    ],
+    "p0-qualification": [
+      [
+        52013,
+        "positive"
+      ],
+      [
+        52014,
+        "negative"
+      ]
+    ],
+    "p0-target": [
+      [
+        52015,
+        "positive"
+      ],
+      [
+        52016,
+        "negative"
+      ]
+    ]
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "predecessor": "outputs/alignment-v3/p0-v1",
+  "revision": "Development v1 exposed descent cutoffs at plausible public joint targets. All four methods share a travel-dependent joint step allocation under the same slot cap."
+}

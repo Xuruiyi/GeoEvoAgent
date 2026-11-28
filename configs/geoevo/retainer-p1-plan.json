@@ -1,0 +1,287 @@
+{
+  "id": "retainer-p1-plan-v1",
+  "blocks": {
+    "b1": {
+      "initialize": {
+        "low_y": [54001, "retained"],
+        "high_y": [54003, "returning"]
+      },
+      "learning": {
+        "DEC": [
+          {
+            "low_y": [54002, "retained"],
+            "high_y": [54018, "returning"]
+          },
+          {
+            "low_y": [54004, "retained"],
+            "high_y": [54031, "returning"]
+          },
+          {
+            "low_y": [54005, "retained"],
+            "high_y": [54048, "returning"]
+          },
+          {
+            "low_y": [54006, "retained"],
+            "high_y": [54050, "returning"]
+          }
+        ],
+        "BAL": [
+          {
+            "low_y": [54007, "retained"],
+            "high_y": [54052, "returning"]
+          },
+          {
+            "low_y": [54008, "retained"],
+            "high_y": [54058, "returning"]
+          },
+          {
+            "low_y": [54009, "retained"],
+            "high_y": [54060, "returning"]
+          },
+          {
+            "low_y": [54010, "retained"],
+            "high_y": [54068, "returning"]
+          }
+        ],
+        "ENT": [
+          {
+            "low_y": [54011, "retained"],
+            "high_y": [54075, "returning"]
+          },
+          {
+            "low_y": [54012, "retained"],
+            "high_y": [54080, "returning"]
+          },
+          {
+            "low_y": [54013, "retained"],
+            "high_y": [54083, "returning"]
+          },
+          {
+            "low_y": [54014, "retained"],
+            "high_y": [54088, "returning"]
+          }
+        ],
+        "SRC": [
+          {
+            "low_y": [54015, "retained"],
+            "high_y": [54117, "returning"]
+          },
+          {
+            "low_y": [54016, "retained"],
+            "high_y": [54126, "returning"]
+          },
+          {
+            "low_y": [54019, "retained"],
+            "high_y": [54140, "returning"]
+          },
+          {
+            "low_y": [54020, "retained"],
+            "high_y": [54151, "returning"]
+          }
+        ]
+      },
+      "selection": {
+        "low_y": [54021, "retained"],
+        "high_y": [54182, "returning"]
+      },
+      "confirmation": {
+        "low_y": [54022, "retained"],
+        "high_y": [54204, "returning"]
+      },
+      "target": [
+        [54205, "retained"],
+        [54206, "returning"],
+        [54207, "retained"],
+        [54208, "returning"]
+      ]
+    },
+    "b2": {
+      "initialize": {
+        "low_y": [54025, "retained"],
+        "high_y": [54218, "returning"]
+      },
+      "learning": {
+        "DEC": [
+          {
+            "low_y": [54026, "retained"],
+            "high_y": [54239, "returning"]
+          },
+          {
+            "low_y": [54027, "retained"],
+            "high_y": [54245, "returning"]
+          },
+          {
+            "low_y": [54028, "retained"],
+            "high_y": [54253, "returning"]
+          },
+          {
+            "low_y": [54033, "retained"],
+            "high_y": [54297, "returning"]
+          }
+        ],
+        "BAL": [
+          {
+            "low_y": [54035, "retained"],
+            "high_y": [54311, "returning"]
+          },
+          {
+            "low_y": [54036, "retained"],
+            "high_y": [54321, "returning"]
+          },
+          {
+            "low_y": [54037, "retained"],
+            "high_y": [54330, "returning"]
+          },
+          {
+            "low_y": [54038, "retained"],
+            "high_y": [54332, "returning"]
+          }
+        ],
+        "ENT": [
+          {
+            "low_y": [54039, "retained"],
+            "high_y": [54339, "returning"]
+          },
+          {
+            "low_y": [54040, "retained"],
+            "high_y": [54360, "returning"]
+          },
+          {
+            "low_y": [54041, "retained"],
+            "high_y": [54368, "returning"]
+          },
+          {
+            "low_y": [54042, "retained"],
+            "high_y": [54404, "returning"]
+          }
+        ],
+        "SRC": [
+          {
+            "low_y": [54043, "retained"],
+            "high_y": [54422, "returning"]
+          },
+          {
+            "low_y": [54045, "retained"],
+            "high_y": [54434, "returning"]
+          },
+          {
+            "low_y": [54046, "retained"],
+            "high_y": [54446, "returning"]
+          },
+          {
+            "low_y": [54049, "retained"],
+            "high_y": [54449, "returning"]
+          }
+        ]
+      },
+      "selection": {
+        "low_y": [54053, "retained"],
+        "high_y": [54456, "returning"]
+      },
+      "confirmation": {
+        "low_y": [54054, "retained"],
+        "high_y": [54465, "returning"]
+      },
+      "target": [
+        [54466, "retained"],
+        [54467, "returning"],
+        [54468, "retained"],
+        [54469, "returning"]
+      ]
+    },
+    "b3": {
+      "initialize": {
+        "low_y": [54055, "retained"],
+        "high_y": [54471, "returning"]
+      },
+      "learning": {
+        "DEC": [
+          {
+            "low_y": [54056, "retained"],
+            "high_y": [54475, "returning"]
+          },
+          {
+            "low_y": [54057, "retained"],
+            "high_y": [54479, "returning"]
+          },
+          {
+            "low_y": [54062, "retained"],
+            "high_y": [54491, "returning"]
+          },
+          {
+            "low_y": [54063, "retained"],
+            "high_y": [54503, "returning"]
+          }
+        ],
+        "BAL": [
+          {
+            "low_y": [54065, "retained"],
+            "high_y": [54509, "returning"]
+          },
+          {
+            "low_y": [54067, "retained"],
+            "high_y": [54525, "returning"]
+          },
+          {
+            "low_y": [54069, "retained"],
+            "high_y": [54533, "returning"]
+          },
+          {
+            "low_y": [54070, "retained"],
+            "high_y": [54548, "returning"]
+          }
+        ],
+        "ENT": [
+          {
+            "low_y": [54072, "retained"],
+            "high_y": [54559, "returning"]
+          },
+          {
+            "low_y": [54074, "retained"],
+            "high_y": [54594, "returning"]
+          },
+          {
+            "low_y": [54076, "retained"],
+            "high_y": [54603, "returning"]
+          },
+          {
+            "low_y": [54077, "retained"],
+            "high_y": [54610, "returning"]
+          }
+        ],
+        "SRC": [
+          {
+            "low_y": [54078, "retained"],
+            "high_y": [54637, "returning"]
+          },
+          {
+            "low_y": [54081, "retained"],
+            "high_y": [54650, "returning"]
+          },
+          {
+            "low_y": [54082, "retained"],
+            "high_y": [54669, "returning"]
+          },
+          {
+            "low_y": [54084, "retained"],
+            "high_y": [54683, "returning"]
+          }
+        ]
+      },
+      "selection": {
+        "low_y": [54085, "retained"],
+        "high_y": [54685, "returning"]
+      },
+      "confirmation": {
+        "low_y": [54086, "retained"],
+        "high_y": [54711, "returning"]
+      },
+      "target": [
+        [54712, "retained"],
+        [54713, "returning"],
+        [54714, "retained"],
+        [54715, "returning"]
+      ]
+    }
+  }
+}

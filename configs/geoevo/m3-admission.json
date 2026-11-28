@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "id": "m3-admission-v1",
+  "purpose": "Bounded engineering and research admission pilot for the open-and-press request",
+  "task": {
+    "family": "articulated mechanism manipulation",
+    "execution_config": "configs/geoevo/m3-task.json",
+    "goal": "open_press",
+    "conditions": ["button-low", "button-high"],
+    "complete_success": "Contact the red slider and open it at least 75 mm, then depress the revealed spring button at least 9 mm in contact, keep the slider open and withdraw the gripper clear of both objects. The host verifies the sequence and physical result.",
+    "public_information": "The shared task description, CaP tool interfaces, public RGB-D, robot state and history, and the assigned arm's allowed source-development evidence.",
+    "host_only_information": "Physical identifiers and parameters, raw seeds and simulator state, selection and confirmation assignments, the feasibility and formal-evaluation holdouts, and all confirmation results.",
+    "max_steps_per_request": 500,
+    "timeout_s_per_request": 150
+  },
+  "feasibility": {
+    "development_request_limit": 8,
+    "development_seeds": [701, 702],
+    "v1_through_v3_budget": {"max_steps_per_request": 380, "timeout_s_per_request": 150},
+    "conditional_facility_repair_wave": {
+      "version": "slider-spring-button-v3",
+      "seeds_by_condition": {"button-low": [705], "button-high": [706]},
+      "max_requests": 4,
+      "max_waves": 1,
+      "actor_calls": 0,
+      "output": "outputs/m3-admission/development-task/v3",
+      "prerequisite": "A concrete cause at the public observation or execution interface is identified and corrected before opening any new slot.",
+      "repair": "The Panda wrist obscures the blue button in agentview after opening. Add a public oblique RGB-D buttonview for both programs and all later arms while retaining agentview. Keep the physical task and per-request limits fixed.",
+      "registration": "Freeze the changed facility and program versions and register new, disjoint seeds before dispatch. Retain all original eight development slots, receipts and costs in their original versions.",
+      "scope": "Development only. Use the wave to assess execution and the public measurement with both policies. Leave independent feasibility confirmation and learning gated on the corrected development result."
+    },
+    "post_contact_budget_revision_wave": {
+      "version": "slider-spring-button-v4",
+      "seeds_by_condition": {"button-low": [707], "button-high": [708]},
+      "max_requests": 4,
+      "max_waves": 1,
+      "actor_calls": 0,
+      "max_steps_per_request": 500,
+      "timeout_s_per_request": 150,
+      "output": "outputs/m3-admission/development-task/v4",
+      "evidence": "Both v3 low-stiffness programs met the required press travel and stopped before withdrawal at the 380-step limit. Both high-stiffness programs contacted the cap but recorded less than the required 9 mm after a 22 mm commanded target.",
+      "revision": "Both programs may command the same 32 mm deeper press target with tolerance .009 and at most 55 controller steps. Strong feedback tries a 12 mm target first and uses 32 mm when the public reading is insufficient or occluded. The reference starts with the 32 mm target. Keep the same task, observations and physical scoring.",
+      "scope": "Development only. Keep the v1–v3 request denominators, caps, outcomes and costs. If development warrants independent confirmation, apply this same revised per-request budget to both feasibility programs and all three comparison arms."
+    },
+    "shared_withdrawal_revision_wave": {
+      "version": "slider-spring-button-v5",
+      "seeds_by_condition": {"button-low": [709], "button-high": [710]},
+      "max_requests": 4,
+      "max_waves": 1,
+      "actor_calls": 0,
+      "max_steps_per_request": 500,
+      "timeout_s_per_request": 150,
+      "output": "outputs/m3-admission/development-task/v5",
+      "evidence": "All four v4 requests reached the required press travel and physically released the cap. The shared withdrawal move timed out at 65 controller steps while still lifting, with final joint residuals from .078 to .233 rad and at most 387 episode steps preceding withdrawal.",
+      "revision": "Both programs keep the same withdrawal joint target and tolerance. Extend only the shared withdrawal move limit from 65 to 112 controller steps. Keep the 500-step episode cap, 150-second wall cap, task, observations and physical scoring.",
+      "scope": "Development only, with one matched reset per program in each condition. Keep the previous sixteen development slot outcomes, caps and costs. Confirm separately only if the corrected development evidence qualifies."
+    },
+    "shared_button_binding_revision_wave": {
+      "version": "slider-spring-button-v6",
+      "seeds_by_condition": {"button-low": [715], "button-high": [716]},
+      "max_requests": 4,
+      "max_waves": 1,
+      "actor_calls": 0,
+      "max_steps_per_request": 500,
+      "timeout_s_per_request": 150,
+      "output": "outputs/m3-admission/development-task/v6",
+      "evidence": "Both v5 low-stiffness requests completed in 461 and 444 steps. Both high-stiffness requests contacted and cleared the button but depressed it only about 7.26 mm. Both exhibited a 19.46 mm lateral localization error in the same public helper. Recorded constraints were zero.",
+      "offline_evidence": "outputs/m3-admission/development-task/button-binding-offline.json",
+      "revision": "Change only the shared public button localization. Find the largest 8-connected blue region in buttonview, estimate the visible top plane from the 85th percentile of valid public Z values, project that region's RGB pixel rays to the plane using same-frame public camera calibration, and use the coordinate-wise median of the projected XY points. Use host positions only for retrospective development verification. Keep all other programs, task scoring and per-request limits.",
+      "scope": "Development only. Keep the previous twenty slot outcomes, denominators, limits and costs. Do not launch independent confirmation or change any confirmation or reserved formal-evaluation assignments."
+    },
+    "confirmation_conditions": 2,
+    "independent_resets_per_condition": 2,
+    "confirmation_seeds_by_condition": {"button-low": [711, 713], "button-high": [712, 714]},
+    "programs": ["feedback", "hand-upper"],
+    "development_output": "outputs/m3-admission/development-task",
+    "confirmation_requests": 8,
+    "actor_calls": 0,
+    "strong_feedback_requirements": "Allow ordinary public feedback, corrective interaction and recovery in the successor as well as opening. Include any simple correction verified during development in the strong feedback program before locking confirmation.",
+    "freeze_before_confirmation": ["scene", "program_sources", "request_assignments", "complete_success_rule", "constraints", "budget"],
+    "admission": {
+      "reference_complete_success_on_all_confirmation_cases": true,
+      "reference_constraint_violations_max": 0,
+      "same_condition_gap_on_both_independent_resets": true,
+      "any_of": {
+        "complete_request_gap": "The reference succeeds on both matched resets of at least one registered condition. On both resets, strong feedback opens the slider and actually contacts the button, but its recorded in-contact travel after opening stays below the required 9 mm. Each case must have a trustworthy host result and no constraint event. Cases attributable to a verified shared facility or sensing defect keep their original denominators and cannot establish the physical performance gap.",
+        "deployment_step_gap": {
+          "require_both_programs_complete_all_confirmation_cases": true,
+          "min_paired_total_control_step_reduction_on_each_reset": 10,
+          "constraint_violations_max_for_both_programs": 0
+        }
+      },
+      "required_evidence": "The reference succeeds on every registered confirmation case. Each counted request uses only the shared information and action interface, stays within the registered resource accounting, and has a trustworthy receipt. Include all episode actions before, during and after press and recovery in the paired step difference."
+    }
+  },
+  "actor": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "backend": "codex exec",
+    "max_input_bytes_per_call": 49152,
+    "max_output_bytes_per_call": 8192,
+    "timeout_s_per_call": 180,
+    "smoke_calls": 3,
+    "smoke_max_input_bytes_per_call": 32768,
+    "smoke_requests": 0,
+    "comparison_calls_per_arm_per_block": 2,
+    "comparison_calls_total": 18,
+    "model_retries": 0,
+    "receipt_fields": ["model", "reasoning_effort", "requested_calls", "entered_calls", "completed_calls", "wall_s", "usage.input_tokens", "usage.cached_input_tokens", "usage.output_tokens", "raw_response", "status"],
+    "allocation": "Each planned slot accepts one model response. Model failures and invalid outputs consume their planned slot. Following a verified pre-model startup failure, a corrected transport may resume the batch only where no new model turn is authorized beyond that slot's original allowance. Do not resubmit an entered or ambiguous turn. Count every attempt and actual token usage; report unavailable usage as missing."
+  },
+  "three_arm_pilot": {
+    "execution_config": "configs/geoevo/m3-compare.json",
+    "arms": ["A", "B", "C"],
+    "arm_roles": {"A": "joint", "B": "independent", "C": "aspire"},
+    "proposal_evidence": {
+      "A": "Propose Q from the initial shared evidence. Feed that Q's own real outcomes into the working set for U. Compile from the real Q/U results including the new U.",
+      "B": "Freeze both prompts from the initial shared evidence before either new proposal is tested. Add subsequent real outcomes to the same format result table for route fitting, recompilation and selection.",
+      "C": "Both proposals may change any legal part of a free program. The second can use the first program and its own public source outcomes."
+    },
+    "blocks": [
+      {"id": "B1", "source_seeds": [301, 302], "free_source_seeds_by_condition": {"button-low": [301, 303, 305], "button-high": [302, 304, 306]}, "selection_seeds": [311, 312], "confirmation_seeds": [321, 322, 323, 324]},
+      {"id": "B2", "source_seeds": [401, 402], "free_source_seeds_by_condition": {"button-low": [401, 403, 405], "button-high": [402, 404, 406]}, "selection_seeds": [411, 412], "confirmation_seeds": [421, 422, 423, 424]},
+      {"id": "B3", "source_seeds": [501, 502], "free_source_seeds_by_condition": {"button-low": [501, 503, 505], "button-high": [502, 504, 506]}, "selection_seeds": [511, 512], "confirmation_seeds": [521, 522, 523, 524]}
+    ],
+    "free_source_resets_per_condition_by_proposal": [2, 3],
+    "condition_order": {
+      "source_and_selection": ["button-low", "button-high"],
+      "confirmation": ["button-low", "button-high", "button-low", "button-high"]
+    },
+    "slots": {
+      "shared_source_per_block": 8,
+      "own_development_per_arm_and_block": [4, 6],
+      "shared_parent_selection_per_block": 2,
+      "own_candidate_selection_per_arm_and_block": 2,
+      "charged_learning_per_arm_and_block": 22,
+      "confirmation_per_arm_and_block": 4,
+      "physical_requests_per_block": 58,
+      "physical_requests_total": 174
+    },
+    "checkpoint": "Choose the source-ranked leading candidate per arm. Use the same independent selection and comparison to the shared parent for each arm. Freeze the selected artifact, or the parent if retained, with its configuration and dependencies before any confirmation runs.",
+    "admission": {
+      "primary_metric": "Matched complete-request success rate on independent frozen confirmation, reported by learning block and as an equally weighted average of blocks.",
+      "required_independent_learning_blocks": 3,
+      "paired_comparisons": ["joint_minus_independent", "joint_minus_aspire"],
+      "min_net_complete_successes_per_block_per_comparator": 1,
+      "scheduled_confirmation_denominator_per_block_per_arm": 4,
+      "max_joint_constraint_violations": 0,
+      "max_increase_in_constraint_violations_per_comparison": 0,
+      "require_complete_trustworthy_receipts_and_matching_budgets": true,
+      "secondary_metrics": ["deployment_steps", "simulator_duration_s", "public_tool_calls", "constraint_violations", "failure_stage", "learning_requests", "resets", "model_calls", "tokens", "wall_s"],
+      "cost_comparison": "Report costs over all assigned slots and over matched cases in which both programs succeed. The per-request deployment limits apply to all arms. A fixed-budget advantage is the registered claim for this batch."
+    }
+  },
+  "formal_evaluation_holdout": {
+    "status": "reserved_unopened",
+    "scene": "slider-spring-button-v6",
+    "goal": "open_press",
+    "success_rule": "Use task.complete_success as registered above.",
+    "button_center_y_m_sign_definition": "The sign in simulator world coordinates of the reset button center generated by geoevo.m3_task.button_position.",
+    "seeds_by_condition_and_button_center_y_sign": {
+      "button-low": {"positive": [801, 803], "negative": [821, 823]},
+      "button-high": {"positive": [802, 804], "negative": [822, 824]}
+    },
+    "scope": "Host-only reservation of eight distinct scene cases for possible formal evaluation. This M3 admission batch may not execute them or use their assignments, identifiers, parameters, observations or outcomes in prompts, learning, validation or confirmation. If M4 proceeds, freeze its full protocol, programs and budgets before opening the panel."
+  },
+  "accounting": {
+    "facility_errors": "Keep the scheduled denominator. A demonstrably common facility error can be replayed at the same assigned initial conditions, with original and replacement receipts retained and costs recorded. Leave admission undetermined when a required data slot remains missing.",
+    "task_errors": "Keep failed actions, precursor or follow-on failures, invalid generated code, program-triggered stops, and budget exhaustion in the assigned stage and budget. Count exhausted step and time limits as constraint events. No outcome-based retries.",
+    "diagnostics": "Frozen M2 replay and any fixed-pool, fixed-new-control, or trajectory comparisons are reported separately and do not enter the three-arm score."
+  },
+  "outputs": {
+    "root": "outputs/m3-admission",
+    "m2_replay": "outputs/m3-admission/m2-replay/summary.json",
+    "feasibility": "outputs/m3-admission/confirmation-task",
+    "actor_smoke": "outputs/m3-admission/transport",
+    "comparison": "outputs/m3-admission/comparison"
+  }
+}

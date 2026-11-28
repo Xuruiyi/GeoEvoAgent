@@ -1,0 +1,91 @@
+{
+  "id": "retainer-directional-qualification-v1",
+  "parent_settlement": "outputs/alignment-v3/settlement.json",
+  "exclusion_registration": "outputs/alignment-v3/p0-v3/pilot-registration.json",
+  "layouts": {
+    "source-development": [
+      53101,
+      53102
+    ],
+    "source-qualification": [
+      53103,
+      53104
+    ],
+    "target-qualification": [
+      53105,
+      53106
+    ]
+  },
+  "slot_limits": {
+    "max_steps": 1100,
+    "timeout_s": 210
+  },
+  "proposed_limits": {
+    "physical_launches": 40,
+    "control_steps": 44000,
+    "worker_seconds": 8400,
+    "experiment_actor_entries": 0,
+    "probes": 0,
+    "real_robot_runs": 0,
+    "facility_recovery": 0
+  },
+  "historical_layout_exclusions": "outputs/v3-batch3/physical-layout-review.json",
+  "c_profile": "public-feedback-v1",
+  "stage_criteria": {
+    "max_readout_error": {
+      "opening_m": 0.004,
+      "clearance_m": 0.012
+    },
+    "effect_resolution": {
+      "opening_m": 0.004,
+      "clearance_m": 0.005
+    },
+    "discriminating_effects": {
+      "returning": "opening_m"
+    },
+    "attributable_c_failures": [
+      "opening_lost_before_lift",
+      "stable_delivery_incomplete",
+      "process_violation"
+    ]
+  },
+  "physical_review": {
+    "purpose": "载台定向取件的独立物理资格。判断可见来源动作取舍、真实方向交接与普通闭环 C 剩余缺口。",
+    "scope": "仅 Robosuite 仿真，依次为来源开发、独立来源资格和宿主隔离目标资格。",
+    "new_paid_services": 0,
+    "public_directions_robot0_base": {
+      "retainer_pick_from_left": [
+        0,
+        1,
+        0
+      ],
+      "retainer_pick_from_right": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "physical_conditions": {
+      "retained": "保持",
+      "returning": "回弹"
+    },
+    "measurement": {
+      "opening": "RGB-D 红色标签在基座 x 方向相对闭合原点的位移。以卸载后 5 步窗口两个端点的较小值对齐宿主同控制步；宿主逐步及积分子步检查开口、接触、支承与撤手。",
+      "clearance": "同窗两端点手到载荷的平面距离较小值，以同刻原生位姿核实。真实进手另按原生外到内通道、接触限制与后续抓放评分。",
+      "resolution": "开口 4 mm 对应保持带宽与公差余量；平面净空代理 5 mm 对应进手前可用的几何控制余量。两候选的差异须跨工序分辨幅度及开发冻结的双侧 RGB-D 误差。",
+      "qualification_contrast": "回弹条件下两独立布局的开口差异同向；两个隔离目标方向采用同一工单和原生几何判据。",
+      "development_method": "分别冻结 8 槽同刻读出绝对误差的最大值。开口须不超过 4 mm，平面净空代理须不超过 12 mm。迟到、缺读、无真实动作或窗口不匹配都不能作为有效测量。"
+    },
+    "control_recovery": {
+      "opening": "C 可重测迟到或不可见的入口开口；保持失败后可尝试另一个合法推放动作。进手承诺前若见开口跌破余量，先退至高位再尝试尚未使用的另一个动作。",
+      "corridor": "以公开负载几何重新绑定同一方向的外侧点。一次同侧撤高、横向对准、重新复测保持窗。按登记的原生通道和有效窗判定。",
+      "successor": "若已进手且公开抬升不足，只有可见载荷仍在原位附近、当前开口新鲜、夹爪留在既有走廊内才允许原回合一次同侧再抓。无法确认、命令失败和约束停止保留真实终态。"
+    },
+    "stop": [
+      "开发 8 槽全部取得可信终态再冻结。正常闭合入口、卸载保持、共同入口、真实动作分歧与同刻读出误差任一不通过，则关账，后续 32 槽保留未启动。",
+      "独立来源 8 槽不支持重复、合规、可分辨的预登记取舍，则关账，24 个目标槽保留未启动。",
+      "原身份或设施状态未决时暂停后续派发，核对原流水并按原身份恢复协调回执。设施恢复额度为零；新实跑补证使用独立批准。",
+      "目标两向缺合规参考、重复取舍或 C 缺口，按目标证据结算；C 覆盖或候选无重复取舍按有效负结果关闭。"
+    ]
+  }
+}

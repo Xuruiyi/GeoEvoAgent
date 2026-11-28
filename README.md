@@ -82,6 +82,10 @@ ASPIRE improves with the underlying model. On 10 LIBERO-Pro tasks, success rises
 
 ## Quick Start
 
+See the [environment guide](docs/environments.md) for installation, the
+[Robosuite guide](docs/robosuite.md) and [LIBERO-PRO guide](docs/libero-pro.md) for simulation,
+and the [CaP API reference](docs/api-reference.md) for program interfaces.
+
 ### Run with a coding agent
 
 To get started with ASPIRE, launch a coding agent such as Codex or Claude Code and enter the following prompt:

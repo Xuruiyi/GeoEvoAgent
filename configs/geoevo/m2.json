@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "condition": "m1",
+  "goal": "open_clear",
+  "trials": ["empty", "probe"],
+  "controls": ["full", "short"],
+  "source_development_seed": 201,
+  "independent_selection_seed": 202,
+  "old_capability_regression_seed": 1,
+  "fault_seed": 205,
+  "frozen_evaluation_seed": 204,
+  "max_steps": 300,
+  "timeout_s": 150,
+  "actor_calls": 1,
+  "acceptance": "Both independent gates must complete, preserve complete-request success and constraints, with strictly fewer selection steps.",
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2"
+  }
+}

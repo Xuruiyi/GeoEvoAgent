@@ -1,0 +1,33 @@
+{
+  "id": "gate-egress-75",
+  "parent_budget": "outputs/gate-access-program/budget.json",
+  "parent_checkpoint": "outputs/gate-access-review/quality.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {"physical_launches": 3743, "experiment_actor_entries": 440, "input": 24000000, "output": 4000000},
+  "limits": {"physical_launches": 40, "experiment_actor_entries": 0, "input": 0, "output": 0},
+  "probes": 0,
+  "physical_allocation": {
+    "entry-first": 2, "entry-rest": 6, "solvability": 8, "cross": 12, "repeat": 4, "independent": 8
+  },
+  "layout_partitions": {
+    "entry": [39401, 39402], "solvability": [39403, 39404], "cross": [39405],
+    "repeat": [39406], "independent": [39407, 39408]
+  },
+  "concurrency": {"entry_first": 2, "simulation_default": 4, "simulation_max": 8},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa", "PYOPENGL_PLATFORM": "osmesa", "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2", "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"
+  },
+  "entry_criteria": {
+    "red_loaded_m": 0.010, "red_retained_m": 0.006, "public_red_m": 0.006, "public_chute_m": 0.006,
+    "release_m": 0.02689655172413793, "stopper_m": -0.039, "axial_normal_component": 0.90
+  },
+  "entry_time": {
+    "entry_close": 30, "red": [192, 56, 74, 20, 44, 36], "yellow": [72, 56, 84, 20, 44, 34],
+    "settle": 38, "control_hz": 20, "horizon": 800, "usable": 799, "wall_timeout_s": 200,
+    "final_tick_reserve_basis": "The 800th tick reaches a terminal horizon. CapApi returns unsuccessful for a motion ending at a terminated or truncated horizon, so cap public use at 799.",
+    "carry_forward_basis": "The compiled FK curve has 8 forward red and 10 yellow targets. The parent positive red stroke took 66 steps for 7 targets and its last target took 10. Fixed 74 leaves 8 for an eighth target after that prefix, and 84 leaves 0-3 for a tenth target under the comparable per-target rate. Before dispatch allow only unused earlier nominal stage ticks to carry forward. Preserve each short target cap, both tolerances and all 38 settling ticks. Clamp the final motion deadline at 761."
+  },
+  "repeat_q": "probe_forward",
+  "response_resolution_floor_m": 0.006
+}

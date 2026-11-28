@@ -1,0 +1,24 @@
+{
+  "id": "m3-lock-reach-20261125",
+  "parent_cost": "outputs/m3-supplement/batch-budget.json",
+  "parent_evidence": "outputs/m3-supplement/r2/development-runtime-recovery",
+  "physical_launch_limit": 60,
+  "experiment_actor_limit": 0,
+  "allocation": {"development": 24, "facility": 12, "recovery": 12, "confirmation": 12},
+  "seed_ranges": {
+    "development": [32001, 32049],
+    "facility": [32101, 32149],
+    "confirmation": [32201, 32249],
+    "recovery": "Original registered assignment; separate attempt and output"
+  },
+  "formal_v6": "Reserved in its original registration, excluded from this window",
+  "goal": "From a closed slab: make physical opening, release the arm, establish a bearing mechanical latch, physically press the exposed button, release it and clear the hand while maintaining the latch.",
+  "actuation": "Public ASPIRE CaP RGB-D, robot state and joint/gripper tools only; no host or condition fields in policy. Use old scoring with independent host audit of continuous post-latch bearing and arm-to-slider contact.",
+  "fixture": "Use the existing slider, spring, pawl and button first. Only a separately frozen geometry correction based on demonstrated passage restrictions may alter the fixture. Artificially prelatched diagnostics never qualify a full request.",
+  "criteria": {
+    "development": "Inspect public cap binding, native gripper and wrist passage, at least 9 mm of physically contacted travel after bearing lock, button returns within 3 mm, final hand height at least 1.015 m in world coordinates. Lock after a minimum 75 mm opening and three unload ticks; thereafter at every control tick bearing force at least 0.35 N, pawl deflection at most 2 mm, condition-specific position threshold satisfied, and no robot-slider contacts at integration resolution. Development checks two independent layouts per condition before a comparison can qualify.",
+    "confirmation": "Freeze code, schedules and bounds before starting confirmation. Two matched new independent initials per hidden condition, reference, adaptive and strong inline feedback. Reference and adaptation must complete all four cleanly. At least two matched initials of one hidden condition require physically attributable failures or violations of strong feedback and clean adaptation. Give strong control all useful simple public corrections, inline probes, control updates and recovery before freeze.",
+    "stop": "Close for coverage by the strengthened feedback, or if a clean complete reference or measurable margin cannot be reproduced within the registered development or justified repair allocation. Parsing, facility and cost effects cannot qualify. Further learning and formal evaluation depend on admission."
+  },
+  "failure_handling": "Freeze any added panel before launch, preserve all original attempts and denominators, and reserve optional recovery for a diagnosed shared facility fault. Count every simulator process launch, including failure; track unstarted and unresolved separately and reconcile against native state before recovery."
+}

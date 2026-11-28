@@ -1,0 +1,19 @@
+{
+  "id": "v3-batch5-button-physical-hand-velocity-v2",
+  "layouts": {
+    "calibration": [54511, 54521],
+    "development": [54512],
+    "confirmation": [54513, 54523]
+  },
+  "workers": 2,
+  "protocol": "项目文档/归档/按钮专项/资格与证据.md",
+  "estimator": "hand-velocity-depth-v1",
+  "offline_development_archive": "outputs/v3-batch4/button-qualification",
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

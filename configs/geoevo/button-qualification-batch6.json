@@ -1,0 +1,20 @@
+{
+  "id": "v3-batch6-button-independent-hand-segmented-v2",
+  "layouts": {
+    "calibration": [54651, 54721],
+    "development": [54652],
+    "confirmation": [54653, 54723]
+  },
+  "workers": 2,
+  "protocol": "项目文档/归档/按钮专项/资格与证据.md",
+  "estimator": "hand-velocity-depth-segmented-v2",
+  "historical_calibration_archive": "outputs/v3-batch5/button-qualification",
+  "diagnostic_archive": "outputs/v3-batch6/button-deep-diagnostic",
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

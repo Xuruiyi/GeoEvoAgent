@@ -1,0 +1,13 @@
+{
+  "id": "open-learning-pilot-20261125",
+  "parent_checkpoint": "outputs/m3-lock-reach/checkpoint.json",
+  "parent_budget": "outputs/m3-lock-reach/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {"physical_launches": 3923, "experiment_actor_entries": 440, "input": 24000000, "output": 4000000},
+  "limits": {"physical_launches": 320, "experiment_actor_entries": 36, "input": 1800000, "output": 360000},
+  "physical_allocation": {"development": 24, "shared": 24, "learning": 144, "selection": 36, "confirmation": 36, "diagnosis": 24, "m2_regression": 1, "recovery": 31},
+  "concurrency": {"simulation_default": 18, "simulation_max": 24, "actor_default": 4, "actor_max": 6},
+  "task_entry": "Repeatable clean handwritten reference, measurable physical difference relevant to the complete successor, and an improvement opportunity in complete success or a real constraint for the strengthened frozen start on independent development cases. Parse, facility and cost effects do not qualify.",
+  "progress": {"blocks": 3, "confirmation_per_arm_per_block": 4, "net_clean_success_gain_in_each_block_vs_each_control": 1, "A_confirmation_constraint_requests": 0},
+  "authorizations": {"M3_independent_reproduction": "decision after pilot evidence", "M4": "reserved", "formal_v6_slots": "reserved", "real_robot": "separate authorization", "new_paid_or_restricted_provider": "separate authorization"}
+}

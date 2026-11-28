@@ -1,0 +1,78 @@
+{
+  "id": "h3-retainer-paired-confirmation-20261125",
+  "scenario_version": "sliding-retainer-pick-place-v1",
+  "policy_revision": "retainer-public-v4",
+  "source_archive": "outputs/retainer-pilot/development/development-cross",
+  "protocol_doc": "项目文档/03_实验设计与验收协议.md",
+  "parent_checkpoint": "outputs/mirror-retainer/budget.json",
+  "parent_budget": "outputs/mirror-retainer/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {
+    "physical_launches": 3845,
+    "experiment_actor_entries": 440,
+    "input": 24000000,
+    "output": 4000000
+  },
+  "limits": {
+    "physical_launches": 68,
+    "experiment_actor_entries": 0,
+    "input": 0,
+    "output": 0
+  },
+  "access_probes": 0,
+  "physical_allocation": {"confirmation": 64, "recovery": 4},
+  "concurrency": {"simulation_default": 8, "simulation_max": 8},
+  "conditions": ["retained", "returning"],
+  "layout_seeds": [38001, 38002, 38003, 38004, 38005, 38006, 38007, 38008],
+  "source_seed": 35004,
+  "choices": {"indexed": "short_release", "feedback": "empty"},
+  "controls": ["indexed", "feedback"],
+  "worker_module": "geoevo.retainer_task",
+  "policy_module": "geoevo.h3_retainer",
+  "freeze_modules": [
+    "geoevo.h3_retainer",
+    "geoevo.h3_retainer_receipts",
+    "geoevo.retainer_task",
+    "geoevo.retainer_policy",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.m3_supplement",
+    "geoevo.m3_report",
+    "geoevo.m3_compare",
+    "geoevo.evaluation",
+    "geoevo.r0",
+    "geoevo.slider_program",
+    "geoevo.capabilities",
+    "geoevo.open_budget",
+    "geoevo.open_pilot",
+    "geoevo.open_compare"
+  ],
+  "request_limits": {
+    "max_steps": 1100,
+    "timeout_s": 210,
+    "development_slots": 0,
+    "confirmation_slots": 64,
+    "workers": 8
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "criteria": {
+    "indexed_readout_threshold_m": 0.017,
+    "complete_request": "Opening, unload, bilateral grasp and lift, release and stable pad placement, then hand clear under original v4 host scoring.",
+    "primary_cost": "Full-request control steps, old-Q minus reselected-Q, two conditions equally weighted within layout and eight layouts equally weighted.",
+    "minimum_new_control_clean_per_route": 16,
+    "minimum_mean_saved_steps": 20,
+    "minimum_each_condition_mean_saved_steps": 0,
+    "max_in_scope_violations": 0,
+    "max_in_scope_limit_hits": 0,
+    "minimum_indexed_returning_target_physical_rescues": 2,
+    "maximum_indexed_clean_reversals": 0
+  }
+}

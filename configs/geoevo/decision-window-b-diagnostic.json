@@ -1,0 +1,123 @@
+{
+  "id": "decision-window-diversion-v2-approach-diagnostic",
+  "worker_module": "geoevo.decision_window_gate_diagnostic",
+  "policy_module": "geoevo.decision_window_gate_diagnostic",
+  "policy_revision": "diversion-public-v2-approach",
+  "conditions": [
+    "linked",
+    "reversed"
+  ],
+  "freeze_modules": [
+    "geoevo.decision_window_gate_diagnostic",
+    "geoevo.decision_window_gate_task",
+    "geoevo.decision_window_gate_policy",
+    "geoevo.retainer_policy",
+    "geoevo.m3_task_policy",
+    "geoevo.robosuite_bridge",
+    "geoevo.experiments",
+    "geoevo.m3_supplement",
+    "geoevo.m3_report",
+    "geoevo.decision_window_gate_report"
+  ],
+  "limits": {
+    "max_steps": 800,
+    "timeout_s": 200,
+    "development_slots": 4,
+    "confirmation_slots": 0,
+    "workers": 4
+  },
+  "allocation": {
+    "diagnostic": 4,
+    "task_total_diagnostics_cap": 8
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "fixture": {
+    "normal_entry": "Panda, workpiece on the entry ramp behind the physical stopper, neutral chute and handle, same closure.",
+    "linkage_rad_per_m": {
+      "linked": 10.5,
+      "reversed": -10.5
+    },
+    "handle_condition_visibility": "Only the hidden passive MJCF joint equality sign changes within the layout.",
+    "stage_paths": "One 13 degree support ramp, 19 degree rotating chute with walls, two separate receiving bays, one yellow release slide linked to a transversal stopper.",
+    "stroke_m": {
+      "probe_target": 0.02,
+      "gate_joint_limit": 0.042,
+      "release_joint_limit": 0.065
+    },
+    "hard_physical_limits_m": {
+      "absolute_handle": 0.046,
+      "release": 0.072
+    },
+    "stable_zone_m": {
+      "x_center": 0.154,
+      "y_center": 0.052,
+      "half_x": 0.046,
+      "half_y": 0.039
+    },
+    "stable_speed_m_per_s": 0.025,
+    "stable_control_steps": 8,
+    "terminal_hand_z_at_least_world_m": 1.0,
+    "sphere_radius_m": 0.013,
+    "development_response_floor_m": 0.006
+  },
+  "criteria": {
+    "public": "One 128x128 calibrated RGB-D agentview, public Panda state and identical joint/gripper permissions. Fixture color, geometry, camera and initial public robot state matched within seed. Preserve reset/before-Q and public decision frames and compare initial RGB/depth, pose and visible bindings across conditions.",
+    "trial": "Q0 adds no motion. Q1/Q2 push the same red slide toward signed 20 mm, withdraw and read the magenta chute tip Y change. The two first-preference U programs may inline the same probe or reuse Q with the same permissions, rebind, redirect and recover before or after release.",
+    "pre_release_readout": "Record sensor timestamps and selected signed handle displacement. Register sensor-basis early readout separation and verified changed command; cost changes alone cannot admit the mechanism.",
+    "native_timing": "Record actual handle and release contact, transverse stop clearance, loss of ramp support, moving-chute contact and last contact, gate exit, fork branch, actual tray contact/stability, wrist clearance. Stopper-clear contact boundary proves before-release control. Last chute contact and exit bound influence by the chute. Full-compliance recovery after that boundary is judged separately using actual recovery or verified reachability.",
+    "host": "Complete if ramp departure, physical fork crossing, stable workpiece contacting blue receiver floor for 8 consecutive control steps at <=.025 m/s, and final robot clear, with zero host constraints. Initial payload contact, overtravel of either slide and spill outside the fixture are violations.",
+    "development-screen": "Two layouts x two passive conditions x two initial signed handle preferences with no added Q. Close on common feedback covering both conditions on both layouts. Only a measured complete-success/real-violation contrast with actionable early readout, or a concrete decision-relevant uncertainty, advances.",
+    "development-cross": "A new layout with 12 complete crossed slots, and a different layout with four Q1 repetition slots. Advance the repeated panel only when Q1 or nonduplicative physical evidence matters. The sole preregistered admissible response is Q1 signed Y shift. Freeze its threshold from development midpoint of the nearest valid response edges, larger than 6 mm each side. A Q2-only response does not qualify.",
+    "confirmation-independent": "Enable after a separate activation recording exact threshold and source after sharing all effective fixes. Reference uses Q1; strong may inline the same behavior and has the same recovery permissions. Reference 4/4 and repeated timed matched response, each class margin at least max(6 mm, max within-condition independent response range). Strong physically fails or violates in two new layouts in the same hidden group where reference passes. Facilities, code/parse, delays, step differences and ambiguous recovery do not qualify.",
+    "diagnostic": "Maximum 8 starts for a specific, registered decision-relevant readout masking, real recoverability or facility recovery. Preserve all original denominator and attempts."
+  },
+  "stages": {
+    "development-diagnostic": {
+      "partition": "diversion-approach-diagnostic",
+      "cells": [
+        [
+          39207,
+          "linked"
+        ],
+        [
+          39207,
+          "reversed"
+        ],
+        [
+          39208,
+          "linked"
+        ],
+        [
+          39208,
+          "reversed"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "empty-forward_first",
+          "args": [
+            "empty",
+            "forward_first"
+          ]
+        }
+      ]
+    }
+  },
+  "diagnostic_registration": {
+    "purpose": "Is the full request attainable after correcting the failed shared approach and red-handle occlusion? A single ordinary feedback program is shared by both conditions.",
+    "original_surface": "outputs/decision-window-program/b/development-screen",
+    "original_denominator": 8,
+    "original_failure": "Forward-first failed precontact descent in 4/4. Back-first failed red-handle RGB-D rebind in 4/4. Native 39201 back-first movement was positive during withdrawal despite a nominal negative probe, so the v1 reading is not a valid negative trial.",
+    "mechanism_and_host": "Same chute, stopper, supports, workpiece, receivers, equality signs, success and constraints. Only red/yellow contact interfaces and their bases move +70 mm in X. Old and new layout seeds remain disjoint.",
+    "control": "Use shallower contact height within the red/yellow vertical interface. Lift directly before transverse retreat and rebind from clear high space. Same correction available to strong. Save loaded and withdrawn camera samples and align to actual signed native motion.",
+    "budget": "800 control steps and 200 wall seconds for every slot. The three ordinary push cycles each allow at most 55+55+52+38+35=235 steps. Closure adds 30 and post-release settling 38, for 773 ordinary steps at tool ceilings. Shared redirection/arm recovery can use the actual remaining request budget.",
+    "decision": "If common feedback covers 4/4 on two new layouts with matched initial images, close as common feedback on this diagnostic surface. If no reproducible clean reference or the corrected motion remains unverified, close/retain qualified evidence only. Anything that motivates a subsequent panel must be a measured consequential physical contrast, not correction of an observed cost gap."
+  }
+}

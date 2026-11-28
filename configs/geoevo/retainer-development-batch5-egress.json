@@ -1,0 +1,87 @@
+{
+  "id": "retainer-directional-development-egress-v5",
+  "parent_settlement": "outputs/v3-batch4/retainer-development-3/budget.json",
+  "exclusion_registration": "outputs/alignment-v3/p0-v3/pilot-registration.json",
+  "layouts": {
+    "source-development": [
+      55401,
+      55402
+    ]
+  },
+  "slot_limits": {
+    "max_steps": 1100,
+    "timeout_s": 210
+  },
+  "proposed_limits": {
+    "physical_launches": 8,
+    "control_steps": 8800,
+    "worker_seconds": 1680,
+    "experiment_actor_entries": 0,
+    "probes": 0,
+    "real_robot_runs": 0,
+    "facility_recovery": 0
+  },
+  "historical_layout_exclusions": "outputs/v3-batch5/layout-exclusions.json",
+  "c_profile": "public-feedback-v1",
+  "stage_criteria": {
+    "max_readout_error": {
+      "opening_m": 0.004,
+      "clearance_m": 0.012
+    },
+    "effect_resolution": {
+      "opening_m": 0.004,
+      "clearance_m": 0.005
+    },
+    "discriminating_effects": {
+      "retained": "opening_m"
+    },
+    "attributable_c_failures": [
+      "opening_lost_before_lift",
+      "stable_delivery_incomplete",
+      "process_violation"
+    ]
+  },
+  "physical_review": {
+    "purpose": "检验缩短 A 卸载动作能否保留回弹组的合规开口，且保持组的候选开口仍可分辨。",
+    "scope": "两个独立布局，各有保持、回弹条件和 A/B。A 接触仍为 +54 mm、红标签高程 −31 mm、最多 78 步。原低位后撤、抬升、补抬改为一个后撤并升高的命令，目标为闭合标签 x−79 mm、当前标签 y、z+138 mm，最多 65 步。B 的接触、卸载轨迹维持原版。",
+    "new_paid_services": 0,
+    "public_directions_robot0_base": {
+      "retainer_pick_from_left": [
+        0,
+        1,
+        0
+      ],
+      "retainer_pick_from_right": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "physical_conditions": {
+      "retained": "保持",
+      "returning": "回弹"
+    },
+    "control_recovery": {
+      "opening": "C 可重测迟到或不可见的入口开口；保持失败后可尝试另一个合法推放动作。进手承诺前若见开口跌破余量，先退至高位再尝试尚未使用的另一个动作。",
+      "corridor": "以公开负载几何重新绑定同一方向的外侧点。一次同侧撤高、横向对准、重新复测保持窗。按登记的原生通道和有效窗判定。",
+      "successor": "若已进手且公开抬升不足，只有可见载荷仍在原位附近、当前开口新鲜、夹爪留在既有走廊内才允许原回合一次同侧再抓。无法确认、命令失败和约束停止保留真实终态。"
+    },
+    "stop": [
+      "8 槽终态齐全即冻结及关账。完整合规、两条件读数及时、预登记保持条件两布局的真实与公开开口差均同向可分辨，才准入独立 40 槽。若得到具体可修复的新原因，可另立第二个 8 槽面。"
+    ],
+    "measurement": "闭合原点差分；红标签固定在载台，以在托绿块补充 RGB-D 采样。红标签横向漂移或红绿位移相差超过 12 mm 时复读一次，仍不合则保持窗无有效读数。公开放行 64–101 mm，宿主物理阈值 60/105 mm。保存同刻双端 RGB-D。",
+    "resolution": "保持组开口差需同向，且实差超过 4 mm、公开差在扣除双侧冻结误差后超过 4 mm。净空为平面手到载荷距离，绝对误差上限 12 mm。原生后继另评分。",
+    "qualification_contrast": "保持条件两布局同向开口差；回弹逐槽核验实际开口保持、时序和清离。",
+    "provenance": {
+      "development_diagnosis": "outputs/v3-batch5/retainer-v4-egress-diagnosis.json",
+      "preceding_native_registration": "outputs/v3-batch4/retainer-development-3/registration.json",
+      "original_failure_run": "run-20261126T140604.841684Z-e8f6f4fc",
+      "original_reference_run": "run-20261126T140604.824792Z-c158e357"
+    }
+  },
+  "development_only": true,
+  "control_profile": "segmented-contact-v5",
+  "workers": 4,
+  "technical_hypothesis": "A 保留单段接触目标，卸载改为一次后撤和升高，减少卸载后到保持窗的无载回弹时间。B 的两段接触和卸载沿用 v4。保持组核验同向可分辨开口效应，回弹组核验公开放行、稳定、支承和清离。",
+  "renderer_threads": 2
+}

@@ -1,0 +1,247 @@
+{
+  "id": "decision-window-diversion-v1",
+  "worker_module": "geoevo.decision_window_gate_task",
+  "policy_module": "geoevo.decision_window_gate_policy",
+  "policy_revision": "diversion-public-v1",
+  "conditions": [
+    "linked",
+    "reversed"
+  ],
+  "freeze_modules": [
+    "geoevo.decision_window_gate_task",
+    "geoevo.decision_window_gate_policy",
+    "geoevo.retainer_policy",
+    "geoevo.m3_task_policy",
+    "geoevo.robosuite_bridge",
+    "geoevo.experiments",
+    "geoevo.m3_supplement",
+    "geoevo.m3_report"
+  ],
+  "limits": {
+    "max_steps": 800,
+    "timeout_s": 200,
+    "development_slots": 24,
+    "confirmation_slots": 8,
+    "workers": 8
+  },
+  "allocation": {
+    "screen": 8,
+    "cross": 12,
+    "cross_repetition": 4,
+    "independent": 8,
+    "diagnostics_and_recovery": 8
+  },
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "fixture": {
+    "normal_entry": "Panda, workpiece on the entry ramp behind the physical stopper, neutral chute and handle, same closure.",
+    "linkage_rad_per_m": {
+      "linked": 10.5,
+      "reversed": -10.5
+    },
+    "handle_condition_visibility": "Only the hidden passive MJCF joint equality sign changes within the layout.",
+    "stage_paths": "One 13 degree support ramp, 19 degree rotating chute with walls, two separate receiving bays, one yellow release slide linked to a transversal stopper.",
+    "stroke_m": {
+      "probe_target": 0.02,
+      "gate_joint_limit": 0.042,
+      "release_joint_limit": 0.065
+    },
+    "hard_physical_limits_m": {
+      "absolute_handle": 0.046,
+      "release": 0.072
+    },
+    "stable_zone_m": {
+      "x_center": 0.154,
+      "y_center": 0.052,
+      "half_x": 0.046,
+      "half_y": 0.039
+    },
+    "stable_speed_m_per_s": 0.025,
+    "stable_control_steps": 8,
+    "terminal_hand_z_at_least_world_m": 1.0,
+    "sphere_radius_m": 0.013,
+    "development_response_floor_m": 0.006
+  },
+  "criteria": {
+    "public": "One 128x128 calibrated RGB-D agentview, public Panda state and identical joint/gripper permissions. Fixture color, geometry, camera and initial public robot state matched within seed. Preserve reset/before-Q and public decision frames and compare initial RGB/depth, pose and visible bindings across conditions.",
+    "trial": "Q0 adds no motion. Q1/Q2 push the same red slide toward signed 20 mm, withdraw and read the magenta chute tip Y change. The two first-preference U programs may inline the same probe or reuse Q with the same permissions, rebind, redirect and recover before or after release.",
+    "pre_release_readout": "Record sensor timestamps and selected signed handle displacement. Register sensor-basis early readout separation and verified changed command; cost changes alone cannot admit the mechanism.",
+    "native_timing": "Record actual handle and release contact, transverse stop clearance, loss of ramp support, moving-chute contact and last contact, gate exit, fork branch, actual tray contact/stability, wrist clearance. Stopper-clear contact boundary proves before-release control. Last chute contact and exit bound influence by the chute. Full-compliance recovery after that boundary is judged separately using actual recovery or verified reachability.",
+    "host": "Complete if ramp departure, physical fork crossing, stable workpiece contacting blue receiver floor for 8 consecutive control steps at <=.025 m/s, and final robot clear, with zero host constraints. Initial payload contact, overtravel of either slide and spill outside the fixture are violations.",
+    "development-screen": "Two layouts x two passive conditions x two initial signed handle preferences with no added Q. Close on common feedback covering both conditions on both layouts. Only a measured complete-success/real-violation contrast with actionable early readout, or a concrete decision-relevant uncertainty, advances.",
+    "development-cross": "A new layout with 12 complete crossed slots, and a different layout with four Q1 repetition slots. Advance the repeated panel only when Q1 or nonduplicative physical evidence matters. The sole preregistered admissible response is Q1 signed Y shift. Freeze its threshold from development midpoint of the nearest valid response edges, larger than 6 mm each side. A Q2-only response does not qualify.",
+    "confirmation-independent": "Enable after a separate activation recording exact threshold and source after sharing all effective fixes. Reference uses Q1; strong may inline the same behavior and has the same recovery permissions. Reference 4/4 and repeated timed matched response, each class margin at least max(6 mm, max within-condition independent response range). Strong physically fails or violates in two new layouts in the same hidden group where reference passes. Facilities, code/parse, delays, step differences and ambiguous recovery do not qualify.",
+    "diagnostic": "Maximum 8 starts for a specific, registered decision-relevant readout masking, real recoverability or facility recovery. Preserve all original denominator and attempts."
+  },
+  "stages": {
+    "development-screen": {
+      "partition": "diversion-source-screen",
+      "cells": [
+        [
+          39201,
+          "linked"
+        ],
+        [
+          39201,
+          "reversed"
+        ],
+        [
+          39202,
+          "linked"
+        ],
+        [
+          39202,
+          "reversed"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "empty-forward_first",
+          "args": [
+            "empty",
+            "forward_first"
+          ]
+        },
+        {
+          "id": "empty-back_first",
+          "args": [
+            "empty",
+            "back_first"
+          ]
+        }
+      ]
+    },
+    "development-cross": {
+      "partition": "diversion-source-cross",
+      "cells": [
+        [
+          39203,
+          "linked"
+        ],
+        [
+          39203,
+          "reversed"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "empty-forward_first",
+          "args": [
+            "empty",
+            "forward_first"
+          ]
+        },
+        {
+          "id": "empty-back_first",
+          "args": [
+            "empty",
+            "back_first"
+          ]
+        },
+        {
+          "id": "probe_forward-forward_first",
+          "args": [
+            "probe_forward",
+            "forward_first"
+          ]
+        },
+        {
+          "id": "probe_forward-back_first",
+          "args": [
+            "probe_forward",
+            "back_first"
+          ]
+        },
+        {
+          "id": "probe_back-forward_first",
+          "args": [
+            "probe_back",
+            "forward_first"
+          ]
+        },
+        {
+          "id": "probe_back-back_first",
+          "args": [
+            "probe_back",
+            "back_first"
+          ]
+        }
+      ]
+    },
+    "development-cross-repetition": {
+      "partition": "diversion-source-cross-repeat",
+      "cells": [
+        [
+          39204,
+          "linked"
+        ],
+        [
+          39204,
+          "reversed"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "probe_forward-forward_first",
+          "args": [
+            "probe_forward",
+            "forward_first"
+          ]
+        },
+        {
+          "id": "probe_forward-back_first",
+          "args": [
+            "probe_forward",
+            "back_first"
+          ]
+        }
+      ]
+    }
+  },
+  "conditional_independent": {
+    "partition": "diversion-independent",
+    "cells": [
+      [
+        39205,
+        "linked"
+      ],
+      [
+        39205,
+        "reversed"
+      ],
+      [
+        39206,
+        "linked"
+      ],
+      [
+        39206,
+        "reversed"
+      ]
+    ],
+    "denominator": 8,
+    "admission_panel": true,
+    "paths": [
+      {
+        "id": "reference",
+        "args": [
+          "probe_forward",
+          "reference"
+        ]
+      },
+      {
+        "id": "strong",
+        "args": [
+          "empty",
+          "strong"
+        ]
+      }
+    ],
+    "threshold": "Frozen from crossed development before independent activates."
+  }
+}

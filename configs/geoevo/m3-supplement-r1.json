@@ -1,0 +1,69 @@
+{
+  "id": "m3-admission-supplement-r1-bounded-button",
+  "round": 1,
+  "purpose": "Screen for a complete-request gap after imposing the existing button's 15 mm nominal stroke as an episode-wide physical constraint. Old v6 data supplied the hypothesis only.",
+  "worker_module": "geoevo.m3_bounded_button",
+  "policy_module": "geoevo.m3_bounded_button_policy",
+  "freeze_modules": [
+    "geoevo.m3_supplement",
+    "geoevo.m3_bounded_button",
+    "geoevo.m3_bounded_button_policy",
+    "geoevo.m3_task",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.r0",
+    "geoevo.slider_program"
+  ],
+  "conditions": ["button-low", "button-high"],
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_steps": 500,
+    "timeout_s": 150,
+    "workers": 18,
+    "development_slots": 24,
+    "confirmation_slots": 12,
+    "experiment_actor_calls": 0
+  },
+  "criteria": {
+    "required_stroke_m": 0.009,
+    "maximum_stroke_m": 0.015,
+    "response": "After the 12 mm target command, measured public final robot-base end-effector z minus commanded robot-base target z. Fit from new shallow-only development runs, including actual repetitions.",
+    "minimum_response_margin_each_side_m": 0.0005,
+    "threshold": "Midpoint between nonoverlapping development condition ranges. Each side must clear the greater of 0.5 mm and twice the largest absolute difference in exact-repeat measurements. Confirm separation on new matched initial states; use no confirmation outcome to tune thresholds.",
+    "physical_tradeoff": "Each condition must have at least one legal full path per initial geometry. On both development geometries, test whether shallow is sufficient in low stiffness and insufficient in high stiffness while further press makes high stiffness succeed and low stiffness exceed the actual stroke bound.",
+    "screening_gate": "Reference and explicit adaptation complete all assigned independent matched requests cleanly. At least one condition has both independent resets with complete failure or real constraint violation for strong generic feedback and clean success for adaptation. Strong feedback includes any validated simple public correction, including inline probing and the same calibrated residual when useful. Step differences alone are deployment cost evidence.",
+    "stop": "Close the button success-rate branch if stronger generic feedback covers the independent panel, if no clean reference or physical gap can be established within the registered stages, or if no material response survives noise and no alternate public correction gives a viable candidate. Model use and open learning remain conditional on passing this screen. The existing formal holdout is sealed."
+  },
+  "failure_handling": "Preserve every scheduled slot and all actual launches. Only concrete infrastructure failures may get an explicitly registered replacement in the same assigned slot, preserving original receipts and costs. No outcome-based retries. Stage snapshots are completed before launching any worker.",
+  "stages": {
+    "development-physical": {
+      "partition": "m3-supplement-r1-development",
+      "cells": [[1201, "button-low"], [1201, "button-high"], [1221, "button-low"], [1221, "button-high"]],
+      "paths": [
+        {"id": "visual-feedback", "args": ["empty", "feedback"]},
+        {"id": "shallow-release", "args": ["shallow", "shallow"], "repeats": 2},
+        {"id": "shallow-deep", "args": ["shallow", "deep"]}
+      ]
+    },
+    "confirmation": {
+      "partition": "m3-supplement-r1-independent-confirmation",
+      "basis": "The 16-slot physical development panel verified actual cross-advantage and 2.454 mm public height separation, with zero observed exact-repeat spread. The development midpoint is 8.182493937268484 mm. Permit strong feedback to incorporate the same correction using the same public channel inline. The handwritten explicit adaptive program also serves as the feasibility reference, so it receives one execution per matched cell.",
+      "development_review": "outputs/m3-supplement/r1/development-physical/quality-review.json",
+      "locked_readout_m": 0.008182493937268484,
+      "cells": [[1307, "button-low"], [1307, "button-high"], [1323, "button-low"], [1323, "button-high"]],
+      "paths": [
+        {"id": "strong-inline", "args": ["empty", "feedback"], "kwargs": {"threshold_m": 0.008182493937268484}},
+        {"id": "explicit-shallow", "args": ["shallow", "feedback"], "kwargs": {"threshold_m": 0.008182493937268484}}
+      ],
+      "compare_paths": {"strong": "strong-inline", "reference": "explicit-shallow", "adapted": "explicit-shallow"}
+    }
+  }
+}

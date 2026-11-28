@@ -1,0 +1,45 @@
+{
+  "id": "forked-stop-screen-v1",
+  "goal": "open_clear",
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "conditions": ["negative", "positive"],
+  "control_hz": 20,
+  "slot_budget": {"max_steps": 480, "timeout_s": 165},
+  "development_cap": 8,
+  "confirmation_cap": 12,
+  "minimum_control_step_difference": 10,
+  "paths": {
+    "strong": {"q": "empty", "u": "feedback"},
+    "paired": {"q": "nudge", "u": "feedback"},
+    "routed": {"q": "nudge", "u": "routed"}
+  },
+  "geometry": {
+    "base_slider_world_xy_m": [0.02, 0.0],
+    "development": {"11": [0.0, 0.0], "12": [0.0, 0.0]},
+    "confirmation": {"21": [0.004, -0.004], "22": [-0.004, 0.004]}
+  },
+  "development_wave_1": [
+    ["matched", 11, "negative", "nudge", "force_negative"],
+    ["matched", 11, "positive", "nudge", "force_positive"],
+    ["stress", 11, "negative", "empty", "force_positive"],
+    ["strong", 11, "negative", "empty", "feedback"]
+  ],
+  "development_wave_2": [
+    ["matched", 12, "negative", "nudge", "force_negative"],
+    ["matched", 12, "positive", "nudge", "force_positive"],
+    ["strong", 12, "positive", "empty", "feedback"],
+    ["stress", 12, "positive", "empty", "force_negative"]
+  ],
+  "design": {
+    "reset_and_allocation": "One independent reset per slot. Confirmation is a balanced complete crossing of two real geometry translations, two hidden physical conditions and three paths. No randomized propensities. All paths share public goal, scene, prefix, available CaP tools, budget and host scoring. Q and U are allowed the same public observations. Feedback may use its own gentle interaction or adapt from the Q history when that history exists.",
+    "source_gate": "Require clean matched specialist full requests for both conditions and verifiably matched pre-Q public entry. Fit only finite signed public Q displacement from at least two same-geometry executions per condition with the same scene and candidate source. Minimum threshold margin is the larger of worst observed metric pixel resolution and twice worst within-condition repeat span. Threshold is the midpoint of the gap with negative below and positive above. Require an opposite initial commitment in a separate stress request, genuine post-entry physical stop contact and observed recovery/backoff or incomplete successor, with either at least ten more total control steps than same-condition clean strong paired-entry reference or independently scored physical failure. Setup error, timeout alone, and unreachable goals do not count as demonstrated physical cost.",
+    "confirmation_gate": "Check all matched reset and prefix RGB-D arrays, observation and goal fields, actions and actual held-out position. The eight nonempty Qs must reproduce the locked response separation by at least the margin. Routed must exercise both correct leaves and reach all four host-scored successors with no constraints. Report each of three paired effects separately. A material success benefit is at least two matched gains, including a gain at each held-out geometry, and no paired loss or added constraint. At equal success claim material cost only with all four pairs completing, an average reduction of at least ten total control steps including Q, a reduction of at least ten steps at each geometry in at least one matched pair, and no added constraint. Compare specialist path to both feedback paths and compare identical feedback with and without the explicit Q.",
+    "failure_handling": "A registered slot stays in its original denominator including reset/setup errors, invalid measurement, failed prefix, step limit, timeout, worker error or lost receipt. Keep raw and partial receipts and known costs. Never relaunch a started slot. A targeted second wave may replace only as-yet unregistered slots after documenting first-wave evidence and before any second-wave reset. If thresholds, scene or program sources change, incompatible development rows still count but do not support freezing."
+  }
+}

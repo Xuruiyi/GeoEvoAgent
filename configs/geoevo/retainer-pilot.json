@@ -1,0 +1,17 @@
+{
+  "id": "retainer-pilot-20261125",
+  "parent_checkpoint": "outputs/open-pilot/checkpoint.json",
+  "parent_budget": "outputs/open-pilot/budget.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {"physical_launches": 3898, "experiment_actor_entries": 440, "input": 24000000, "output": 4000000},
+  "limits": {"physical_launches": 320, "experiment_actor_entries": 38, "input": 1900000, "output": 380000},
+  "physical_allocation": {"development": 40, "shared": 24, "learning": 144, "selection": 36, "confirmation": 36, "diagnosis": 24, "m2_regression": 1, "recovery": 15},
+  "development_soft_allocation": {"screen": 8, "cross": 16, "independent": 8, "development_recovery_or_corroboration": 8},
+  "actor_allocation": {
+    "probes": {"experiment_actor_entries": 2, "input": 100000, "output": 20000},
+    "learning": {"experiment_actor_entries": 36, "input": 1800000, "output": 360000}
+  },
+  "concurrency": {"simulation_default": 18, "simulation_max": 24, "actor_default": 4, "actor_max": 6},
+  "progress": {"blocks": 3, "confirmation_per_arm_per_block": 4, "net_clean_success_gain_in_each_block_vs_each_control": 1, "A_confirmation_constraint_requests": 0},
+  "authorizations": {"M3_independent_reproduction": "decision after pilot evidence", "M4": "reserved", "formal_v6_slots": "reserved", "real_robot": "separate authorization", "new_paid_or_restricted_provider": "separate authorization"}
+}

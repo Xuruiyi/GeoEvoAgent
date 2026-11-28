@@ -1,0 +1,42 @@
+{
+  "id": "decision-window-program-20261125",
+  "parent_budget": "outputs/h3-retainer/budget.json",
+  "parent_checkpoint": "outputs/h3-retainer/budget.json",
+  "offline_settlement": "outputs/h3-archive-comparison/comparison.json",
+  "formal_registration": "outputs/m3-admission/registration/v6/m3-admission.json",
+  "project_remaining_at_start": {
+    "physical_launches": 3781,
+    "experiment_actor_entries": 440,
+    "input": 24000000,
+    "output": 4000000
+  },
+  "limits": {"physical_launches": 320, "experiment_actor_entries": 38, "input": 1900000, "output": 380000},
+  "physical_allocation": {
+    "a_confirmation": 12,
+    "b_screen": 8,
+    "b_cross": 16,
+    "b_independent": 8,
+    "b_diagnostic_recovery": 8,
+    "d_shared": 24,
+    "d_learning": 144,
+    "d_selection": 36,
+    "d_confirmation": 36,
+    "d_mechanism": 24,
+    "m2_regression": 1,
+    "d_or_m2_facility_recovery": 3
+  },
+  "model_allocation": {
+    "c_probes": {"experiment_actor_entries": 2, "input": 100000, "output": 20000},
+    "d_learning": {"experiment_actor_entries": 36, "input": 1800000, "output": 360000}
+  },
+  "concurrency": {"simulation_default": 8, "simulation_max": 18, "actor_default": 4, "actor_max": 6},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "sealed": ["formal_v6", "formal_m3_reproduction", "m4", "real_robot", "new_paid_or_restricted_backend"]
+}

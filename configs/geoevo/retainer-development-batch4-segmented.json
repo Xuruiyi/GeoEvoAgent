@@ -1,0 +1,78 @@
+{
+  "id": "retainer-directional-development-segmented-v2",
+  "parent_settlement": "outputs/v3-batch3/physical-settlement.json",
+  "exclusion_registration": "outputs/alignment-v3/p0-v3/pilot-registration.json",
+  "layouts": {
+    "source-development": [
+      54101,
+      54102
+    ]
+  },
+  "slot_limits": {
+    "max_steps": 1100,
+    "timeout_s": 210
+  },
+  "proposed_limits": {
+    "physical_launches": 8,
+    "control_steps": 8800,
+    "worker_seconds": 1680,
+    "experiment_actor_entries": 0,
+    "probes": 0,
+    "real_robot_runs": 0,
+    "facility_recovery": 0
+  },
+  "historical_layout_exclusions": "outputs/v3-batch4/layout-review.json",
+  "c_profile": "public-feedback-v1",
+  "stage_criteria": {
+    "max_readout_error": {
+      "opening_m": 0.003,
+      "clearance_m": 0.012
+    },
+    "effect_resolution": {
+      "opening_m": 0.004,
+      "clearance_m": 0.005
+    },
+    "discriminating_effects": {
+      "returning": "opening_m"
+    },
+    "attributable_c_failures": [
+      "opening_lost_before_lift",
+      "stable_delivery_incomplete",
+      "process_violation"
+    ]
+  },
+  "physical_review": {
+    "purpose": "第四批载台独立开发面 1，检验关节跟踪偏差是否由整段低位施压造成，并验证 3 mm 公开开口防护裕量。",
+    "scope": "两个新布局，保持与回弹各配对 A/B，共 8 槽。A 原位连续推，B 高 13/18 mm 两段推；共用入场、回撤和清离。",
+    "new_paid_services": 0,
+    "public_directions_robot0_base": {
+      "retainer_pick_from_left": [
+        0,
+        1,
+        0
+      ],
+      "retainer_pick_from_right": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "physical_conditions": {
+      "retained": "保持",
+      "returning": "回弹"
+    },
+    "control_recovery": {
+      "opening": "C 可重测迟到或不可见的入口开口；保持失败后可尝试另一个合法推放动作。进手承诺前若见开口跌破余量，先退至高位再尝试尚未使用的另一个动作。",
+      "corridor": "以公开负载几何重新绑定同一方向的外侧点。一次同侧撤高、横向对准、重新复测保持窗。按登记的原生通道和有效窗判定。",
+      "successor": "若已进手且公开抬升不足，只有可见载荷仍在原位附近、当前开口新鲜、夹爪留在既有走廊内才允许原回合一次同侧再抓。无法确认、命令失败和约束停止保留真实终态。"
+    },
+    "stop": [
+      "8 槽原身份收齐即冻结并关账。须全部来源合规，公开窗及时且同刻误差满足登记上限，回弹两布局实际开口同向超过 4 mm 和双侧误差，才启动新版 40 槽。原身份未决时先核对同一提交。"
+    ],
+    "measurement": "闭合原点差分，红标签横向偏移及与原地绿载荷差分不一致时复读一次；保持窗前后以较小读数比同刻原生值。物理阈值仍为 60/105 mm。"
+  },
+  "development_only": true,
+  "control_profile": "segmented-contact-v2",
+  "workers": 2,
+  "technical_hypothesis": "保持原进场和卸载，A 保留原连续接触推送；B 通过两个不同高度的接触点分段推送，使实测轨迹达到更大开口，回弹后的差异仍可由红标签与在托立方体的同刻 RGB-D 联合读出分辨。"
+}

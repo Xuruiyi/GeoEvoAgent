@@ -1,0 +1,108 @@
+{
+  "id": "m3-lock-reach-v2-confirmation",
+  "round": 2,
+  "window": "configs/geoevo/m3-lock-reach-window.json",
+  "purpose": "Independent, matched closed-start qualification. All paths share the developed side binding, oriented gripper, exposed-half actuation, public in-flight corrections and exit. Strong feedback keeps the real unload-and-reread loop inline and may retry opening; adaptation exposes that same legal response as Q. The reference uses the conservative high-travel opening target, with the same tool palette, common fixes and successor.",
+  "worker_module": "geoevo.m3_lock_reach",
+  "policy_module": "geoevo.m3_lock_reach_policy",
+  "freeze_modules": [
+    "geoevo.m3_supplement",
+    "geoevo.m3_lock_reach",
+    "geoevo.m3_lock_reach_policy",
+    "geoevo.m3_lock_scene",
+    "geoevo.m3_lock_policy_v2_1",
+    "geoevo.m3_lock_policy_v2",
+    "geoevo.stop_scene",
+    "geoevo.constraint_scene",
+    "geoevo.m3_task_policy",
+    "geoevo.experiments",
+    "geoevo.robosuite_bridge",
+    "geoevo.r0",
+    "geoevo.slider_program"
+  ],
+  "conditions": [
+    "negative",
+    "positive"
+  ],
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "limits": {
+    "max_steps": 900,
+    "timeout_s": 240,
+    "workers": 18,
+    "development_slots": 24,
+    "confirmation_slots": 12,
+    "experiment_actor_calls": 0
+  },
+  "stages": {
+    "confirmation-locked-button": {
+      "partition": "m3-lock-reach-confirmation-independent",
+      "cells": [
+        [
+          32201,
+          "negative"
+        ],
+        [
+          32201,
+          "positive"
+        ],
+        [
+          32202,
+          "negative"
+        ],
+        [
+          32202,
+          "positive"
+        ]
+      ],
+      "paths": [
+        {
+          "id": "reference",
+          "args": [
+            "reference",
+            2
+          ],
+          "q": "empty"
+        },
+        {
+          "id": "strong-feedback",
+          "args": [
+            "feedback",
+            2
+          ],
+          "q": "empty"
+        },
+        {
+          "id": "adapted",
+          "args": [
+            "adaptive",
+            2
+          ],
+          "q": "nudge"
+        }
+      ],
+      "compare_paths": {
+        "reference": "reference",
+        "strong": "strong-feedback",
+        "adapted": "adapted"
+      }
+    }
+  },
+  "parent_evidence": "outputs/m3-lock-reach/development-palm-clearance/passage-quality.json",
+  "criteria": {
+    "passed_physical_gate": "Four of four reference and adapted paths clean with matched entries and sufficient margin. At least two matched strong failures in the same hidden condition physically attributed to the task and paired with clean adaptation.",
+    "physical_margin": {
+      "gripper_slider_clearance_m": 0.001,
+      "wrist_slider_clearance_m": 0.001,
+      "stroke_m": 0.0095
+    },
+    "margin_basis": "The four revised development requests closed cleanly. The worst observed gripper clearance was 1.817 mm, and the smallest qualifying locked press was 11.297 mm. Freeze 1 mm sampled clearance and 0.5 mm stroke reserve over the minimum objective. Any native arm-sliding fixture recontact or bearing loss remains a violation independent of sampled clearance.",
+    "close_on_coverage": "If the strong feedback path succeeds and respects all constraints in the four matched requests, and the panel is valid, close this task window without opening comparison. An isolated failure or facility difference cannot qualify."
+  }
+}

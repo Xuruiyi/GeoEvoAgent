@@ -1,0 +1,1 @@
+“三种冻结能力的登记、宿主请求执行与交付”已结算。提交本入口时，请只读 outputs/retainer-capability-delivery/checkpoint.md 与 budget.json，按项目文档 04 §31 取回已关闭结果。原委托见 项目文档/归档/三种冻结能力的登记、宿主请求执行与交付提示词.txt。学习供体与正式 D0 档案准入另用 项目文档/下一批持续执行提示词.txt 提交。

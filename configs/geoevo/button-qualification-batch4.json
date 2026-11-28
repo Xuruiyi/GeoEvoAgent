@@ -1,0 +1,17 @@
+{
+  "id": "v3-batch4-button-physical-20261126",
+  "layouts": {
+    "calibration": [54111, 54121],
+    "development": [54211],
+    "confirmation": [54311, 54321]
+  },
+  "workers": 2,
+  "protocol": "项目文档/归档/按钮专项/资格与证据.md",
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

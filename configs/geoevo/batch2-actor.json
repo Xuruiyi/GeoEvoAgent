@@ -1,0 +1,9 @@
+{
+  "purpose": "Batch 2 ASPIRE actor transport check using only public synthetic observations",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "max_calls": 2,
+  "timeout_s": 180,
+  "max_input_bytes": 32768,
+  "max_output_bytes": 8192
+}

@@ -1,0 +1,53 @@
+{
+  "id": "gate-access-development-entry-v3",
+  "version": "diversion-gate-v3-wrist",
+  "worker_module": "geoevo.gate_access_task",
+  "policy_module": "geoevo.gate_access_policy",
+  "conditions": ["linked", "reversed"],
+  "freeze_modules": [
+    "geoevo.gate_access_task",
+    "geoevo.gate_access_policy",
+    "geoevo.gate_access_report",
+    "geoevo.decision_window_gate_diagnostic",
+    "geoevo.decision_window_gate_task",
+    "geoevo.decision_window_gate_policy",
+    "geoevo.retainer_policy",
+    "geoevo.m3_task_policy",
+    "geoevo.robosuite_bridge",
+    "geoevo.experiments",
+    "geoevo.m3_supplement"
+  ],
+  "limits": {"max_steps": 800, "timeout_s": 200, "workers": 8, "development_slots": 8, "confirmation_slots": 0},
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "entry_criteria": {
+    "red_loaded_m": 0.010,
+    "red_retained_m": 0.006,
+    "public_red_m": 0.006,
+    "public_chute_m": 0.006,
+    "release_m": 0.02689655172413793,
+    "stopper_m": -0.039
+  },
+  "advance_condition": {
+    "description": "On each new layout and each linkage, establish planned signed red contact and travel, clean withdrawal with public rebind, planned yellow contact followed by stopper clearance and actual support departure. Both initial red directions must be verified across qualifying slots.",
+    "report": "Preserve every stage and physical terminal constraint. Distinguish push contact from withdrawal contact, public rebind or tracking failures from absent mechanical travel, and observed recovery from intended recovery.",
+    "limits_and_stop": "Every registered slot uses one normal start, 800 steps and 200 seconds. A corrective diagnostic or facility attempt requires its own budget and question that can change the decision."
+  },
+  "stages": {
+    "development-entry": {
+      "gate_stage": "g1",
+      "partition": "gate-access-development-entry",
+      "cells": [[39301, "linked"], [39301, "reversed"], [39302, "linked"], [39302, "reversed"]],
+      "paths": [
+        {"id": "empty-forward_first", "args": ["empty", "forward_first"], "kwargs": {"entry_check": true}},
+        {"id": "empty-back_first", "args": ["empty", "back_first"], "kwargs": {"entry_check": true}}
+      ]
+    }
+  }
+}

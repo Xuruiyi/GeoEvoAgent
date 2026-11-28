@@ -1,0 +1,256 @@
+{
+  "id": "retainer-d1-preflight-v1",
+  "evidence_class": "native",
+  "parent_settlement": "outputs/alignment-v3/settlement.json",
+  "parent_library": {
+    "version": "retainer-host-v4"
+  },
+  "actor": {
+    "backend": "codex exec",
+    "cli_version": "codex-cli 0.172.0",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "timeout_s": 180,
+    "max_input_bytes": 49152,
+    "max_output_bytes": 8192,
+    "max_calls": 2,
+    "max_model_input": 100000,
+    "max_model_output": 20000,
+    "offline_upper_bound": {
+      "input": 50000,
+      "output": 10000
+    }
+  },
+  "requests": [
+    {
+      "slot": "with-effects",
+      "seed": 62101,
+      "partition": "d1-first-attempt",
+      "condition": "returning",
+      "goal": "retainer_pick_from_left",
+      "q": "closed_entry",
+      "u": "generated",
+      "version": "retainer-directional-v1",
+      "repeat": 1,
+      "max_steps": 1100,
+      "timeout_s": 210,
+      "invalid_sensor": false,
+      "sampling": null,
+      "workorder": {
+        "schema": "geoevo-public-workorder-v1",
+        "task": "geoevo.retainer_directional",
+        "goal": "retainer_pick_from_left",
+        "objects": {
+          "carrier": "red_tab_carrier",
+          "payload": "green_cube",
+          "receiver": "blue_pad"
+        },
+        "reference": {
+          "role": "carrier",
+          "frame": "robot0_base"
+        },
+        "targets": [
+          {
+            "metric": "opening_from_closed",
+            "object": "carrier",
+            "unit": "m",
+            "bound": "min",
+            "value": 0.06
+          }
+        ],
+        "limits": [
+          {
+            "metric": "maximum_travel",
+            "object": "carrier",
+            "unit": "m",
+            "bound": "max",
+            "value": 0.105
+          },
+          {
+            "metric": "no_payload_displacement_before_pick",
+            "object": "payload",
+            "expected": true
+          }
+        ],
+        "stability": {
+          "steps": 5,
+          "unit": "control_step",
+          "predicates": [
+            "unloaded",
+            "opening_held",
+            "payload_supported"
+          ],
+          "opening_range_tolerance_m": 0.004
+        },
+        "successor": {
+          "kind": "pick_place",
+          "object": "payload",
+          "destination": "receiver",
+          "direction": {
+            "from_vector": [
+              0,
+              1,
+              0
+            ],
+            "frame": "robot0_base"
+          },
+          "valid_for": {
+            "value": 2,
+            "unit": "control_step"
+          },
+          "corridor": {
+            "outer_offset_m": 0.075,
+            "inner_offset_m": 0.032,
+            "max_lateral_error_m": 0.027,
+            "height_above_payload_center_m": [
+              0.012,
+              0.098
+            ]
+          }
+        },
+        "clearance": [
+          {
+            "metric": "released_hand_clear",
+            "expected": true
+          }
+        ],
+        "instruction": "Open the closed carrier at least 60 mm with the red tab, unload without displacing the green cube, check that the opening holds, and clear the mechanism. Keep the opening held through lift. Enter from +Y (left) in the robot base, cross the side corridor, grasp the cube, and release it stably on the blue pad before lifting clear.",
+        "field_sources": {
+          "task": "registered_directional_goal",
+          "goal": "registered_directional_goal",
+          "objects": "registered_directional_goal",
+          "reference": "registered_directional_goal",
+          "targets": "registered_directional_goal",
+          "limits": "registered_directional_goal",
+          "stability": "registered_directional_goal",
+          "successor": "registered_directional_goal",
+          "clearance": "registered_directional_goal"
+        }
+      }
+    },
+    {
+      "slot": "whole-program",
+      "seed": 62101,
+      "partition": "d1-first-attempt",
+      "condition": "returning",
+      "goal": "retainer_pick_from_left",
+      "q": "closed_entry",
+      "u": "generated",
+      "version": "retainer-directional-v1",
+      "repeat": 1,
+      "max_steps": 1100,
+      "timeout_s": 210,
+      "invalid_sensor": false,
+      "sampling": null,
+      "workorder": {
+        "schema": "geoevo-public-workorder-v1",
+        "task": "geoevo.retainer_directional",
+        "goal": "retainer_pick_from_left",
+        "objects": {
+          "carrier": "red_tab_carrier",
+          "payload": "green_cube",
+          "receiver": "blue_pad"
+        },
+        "reference": {
+          "role": "carrier",
+          "frame": "robot0_base"
+        },
+        "targets": [
+          {
+            "metric": "opening_from_closed",
+            "object": "carrier",
+            "unit": "m",
+            "bound": "min",
+            "value": 0.06
+          }
+        ],
+        "limits": [
+          {
+            "metric": "maximum_travel",
+            "object": "carrier",
+            "unit": "m",
+            "bound": "max",
+            "value": 0.105
+          },
+          {
+            "metric": "no_payload_displacement_before_pick",
+            "object": "payload",
+            "expected": true
+          }
+        ],
+        "stability": {
+          "steps": 5,
+          "unit": "control_step",
+          "predicates": [
+            "unloaded",
+            "opening_held",
+            "payload_supported"
+          ],
+          "opening_range_tolerance_m": 0.004
+        },
+        "successor": {
+          "kind": "pick_place",
+          "object": "payload",
+          "destination": "receiver",
+          "direction": {
+            "from_vector": [
+              0,
+              1,
+              0
+            ],
+            "frame": "robot0_base"
+          },
+          "valid_for": {
+            "value": 2,
+            "unit": "control_step"
+          },
+          "corridor": {
+            "outer_offset_m": 0.075,
+            "inner_offset_m": 0.032,
+            "max_lateral_error_m": 0.027,
+            "height_above_payload_center_m": [
+              0.012,
+              0.098
+            ]
+          }
+        },
+        "clearance": [
+          {
+            "metric": "released_hand_clear",
+            "expected": true
+          }
+        ],
+        "instruction": "Open the closed carrier at least 60 mm with the red tab, unload without displacing the green cube, check that the opening holds, and clear the mechanism. Keep the opening held through lift. Enter from +Y (left) in the robot base, cross the side corridor, grasp the cube, and release it stably on the blue pad before lifting clear.",
+        "field_sources": {
+          "task": "registered_directional_goal",
+          "goal": "registered_directional_goal",
+          "objects": "registered_directional_goal",
+          "reference": "registered_directional_goal",
+          "targets": "registered_directional_goal",
+          "limits": "registered_directional_goal",
+          "stability": "registered_directional_goal",
+          "successor": "registered_directional_goal",
+          "clearance": "registered_directional_goal"
+        }
+      }
+    }
+  ],
+  "contexts": {
+    "retainer-frozen-effects": {
+      "version": "retainer-frozen-effects",
+      "evidence_class": "native",
+      "rows": []
+    },
+    "retainer-frozen-whole-program": {
+      "version": "retainer-frozen-whole-program",
+      "evidence_class": "native",
+      "rows": []
+    }
+  },
+  "context_by_slot": {
+    "with-effects": "retainer-frozen-effects",
+    "whole-program": "retainer-frozen-whole-program"
+  },
+  "references": {},
+  "source_licenses": {}
+}

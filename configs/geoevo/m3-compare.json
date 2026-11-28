@@ -1,0 +1,57 @@
+{
+  "task": "geoevo.m3_task",
+  "task_sources": [
+    "geoevo.m3_task",
+    "geoevo.m3_task_policy",
+    "geoevo.robosuite_bridge",
+    "geoevo.slider_program",
+    "geoevo.experiments",
+    "geoevo.r0",
+    "geoevo.capabilities",
+    "geoevo.learn",
+    "geoevo.actor_batch",
+    "geoevo.m3_actor",
+    "geoevo.m3_compare"
+  ],
+  "initial_q": "nudge",
+  "strong_u": "feedback",
+  "workers": 6,
+  "block_workers": 3,
+  "backend_environment": {
+    "MUJOCO_GL": "osmesa",
+    "PYOPENGL_PLATFORM": "osmesa",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "actor": {
+    "backend": "codex exec",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "high",
+    "max_calls": 18,
+    "timeout_s": 180,
+    "max_input_bytes": 49152,
+    "max_output_bytes": 8192
+  },
+  "groups": {"s0": "button-low", "s1": "button-high"},
+  "blocks": {
+    "B1": {
+      "development": {"s0": 301, "s1": 302},
+      "free_development": {"s0": [301, 303, 305], "s1": [302, 304, 306]},
+      "selection": {"s0": 311, "s1": 312},
+      "confirmation": {"s0": [321, 323], "s1": [322, 324]}
+    },
+    "B2": {
+      "development": {"s0": 401, "s1": 402},
+      "free_development": {"s0": [401, 403, 405], "s1": [402, 404, 406]},
+      "selection": {"s0": 411, "s1": 412},
+      "confirmation": {"s0": [421, 423], "s1": [422, 424]}
+    },
+    "B3": {
+      "development": {"s0": 501, "s1": 502},
+      "free_development": {"s0": [501, 503, 505], "s1": [502, 504, 506]},
+      "selection": {"s0": 511, "s1": 512},
+      "confirmation": {"s0": [521, 523], "s1": [522, 524]}
+    }
+  }
+}
